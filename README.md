@@ -6,9 +6,9 @@ a SAT control. The catalogue covers all nine pairs.
 
 **[Read the theory](theory/README.md)** · [From Kripke structures to BMC](theory/encoding.md)
 
-[Run and resume the paired experiment](experiments/README.md) · [Theorems and families](theory/theorems.md) · [Definitions](theory/definitions.md) · [Literature](theory/literature.md)
+[Generate AIGs and CNFs and measure their structure](experiments/README.md) · [Theorems and families](theory/theorems.md) · [Definitions](theory/definitions.md) · [Literature](theory/literature.md)
 
-## First experiment
+## Generate and measure a pair
 
 Use Python 3.10 or newer from the repository root. Generation and regression
 tests use only the standard library. Each export requires a new destination.
@@ -17,9 +17,11 @@ tests use only the standard library. Each export requires a new destination.
 export PYTHONPATH=src
 python3 -m bmcbench list
 python3 -m bmcbench generate-pair backdoor --depth 3 --out out/words
-python3 -m bmcbench verify out/words/held
-python3 -m bmcbench generate capped --depth 6 --capacity 7 --cap 5 --out out/php
+python3 -m bmcbench measure out/words --out out/word-metrics
 ```
+
+Measurement reads the exported files and writes `metrics.csv` and
+`metrics.jsonl` in `out/word-metrics`. No solver is invoked.
 
 The first export contains `held`, `fresh`, `held-sat` and `fresh-sat`. At depth
 3 the two main formulas have identical unsigned clause supports. Their
@@ -42,17 +44,16 @@ be masked. All K+1 chunks include their gate clauses, even the terminal chunk.
 | model.cnf | Raw DIMACS with native frame comments |
 | frame-map.json | Signed frame maps, clause ranges, gate order and shared IDs at each cut |
 | metadata.json | Family, options, predicted result, sizes and CNF digest |
-| profile.json | Raw clause statistics, occurrence counts, interface sizes and packing bounds |
-| checksums.sha256 | Digests of the five files above |
+| checksums.sha256 | Digests of the four files above |
 
-The profile counts distinct occurring variables. The DIMACS header gives
+Measurement counts distinct occurring variables. The DIMACS header gives
 the highest allocated ID and can include gaps. Horn and 2-CNF bounds come
 from disjoint obstruction packings and their unions. See
 [metrics.py](src/bmcbench/metrics.py) for the counting rules.
 
-## Three checks with different scopes
+## Reproducibility checks
 
-1. `verify` regenerates a single case and compares all canonical files. It
+1. `python3 -m bmcbench verify out/words/held` regenerates a single case and compares all canonical files. It
    checks reproducibility. The expected SAT status is a generator prediction.
 2. Run the unit tests and replay all 56 retained pair-depth rows below.
    Each row covers two main queries and two controls, giving 224 digests
@@ -66,23 +67,6 @@ python3 benchmarks/check.py
 # Optional independent unrolling with the original executable
 python3 benchmarks/check.py --simplecar /path/to/simplecar
 ```
-
-3. To check a proof or witness, use the optional [solver screen](experiments/screen.py)
-   with the archived CaDiCaL 2.1.3 launcher, its sibling cadical.elf and
-   drat-trim. The script checks their pinned digests before execution.
-   Binaries are external. Each process has a 120-second default timeout.
-
-```sh
-python3 experiments/screen.py out/words/held --out out/check-held \
-  --cadical /path/to/cadical --drat-trim /path/to/drat-trim
-```
-
-Inspect `result.json` and the logs in the new directory. A main case must
-survive root propagation and one preprocessing round, incur search conflicts
-and pass DRAT checking. Controls require a total satisfying assignment checked
-against the raw clauses. Search starts from the original CNF. Only the
-checker copy drops frame comments. A finite check cannot establish a theorem
-for every depth.
 
 ## Source and conventions
 

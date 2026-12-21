@@ -126,7 +126,8 @@ balance the first bit on every step and the enable can stay low until $K$.
 ## What the checks establish
 
 `verify` regenerates canonical files. The [catalogue check](../benchmarks/check.py)
-compares raw CNF digests and can also invoke simpleCAR. The
-[solver screen](../experiments/screen.py) validates concrete SAT witnesses
-or DRAT proofs. The mathematical results retain the scope and audit
+compares raw CNF digests and can also invoke simpleCAR.
+The [measurement command](../experiments/README.md) computes structural
+statistics on the saved files. SAT and UNSAT labels are predictions from
+the construction. The mathematical results retain the scope and audit
 requirements in each family's review.
