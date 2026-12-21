@@ -21,7 +21,7 @@ python3 -m bmcbench measure out/words --out out/word-metrics
 ```
 
 Measurement reads the exported files and writes `metrics.csv` and
-`metrics.jsonl` in `out/word-metrics`. No solver is invoked.
+`metrics.jsonl` in `out/word-metrics`.
 
 The first export contains `held`, `fresh`, `held-sat` and `fresh-sat`. At depth
 3 the two main formulas have identical unsigned clause supports. Their
@@ -57,8 +57,8 @@ from disjoint obstruction packings and their unions. See
    checks reproducibility. The expected SAT status is a generator prediction.
 2. Run the unit tests and replay all 56 retained pair-depth rows below.
    Each row covers two main queries and two controls, giving 224 digests
-   with 221 distinct values. The catalogue preserves earlier main-case
-   measurements. Hash replay does not rerun those solver measurements.
+   with 221 distinct values. The catalogue records structural counts and
+   reference hashes for these comparisons.
 
 ```sh
 export PYTHONPATH=src
@@ -71,10 +71,9 @@ python3 benchmarks/check.py --simplecar /path/to/simplecar
 ## Source and conventions
 
 The AIGER primitives derive from the CSE 216 planted-instance project by
-Z. Nielsen and A. Pearson. The constructors and catalogue adapt the subsequent
-BMC Instance Library experiments through Round 10. The Python unroller
+Z. Nielsen and A. Pearson. The Python unroller
 targets simpleCAR revision `be608d0db48731cb430fe16e3150645671185472`.
 Keep allocation order, signed latch substitution and frame comments stable
 when editing [the core](src/bmcbench/core). The [registry](src/bmcbench/registry.py)
 defines left/right order and parameter schedules. Add tests for a new family
-before changing archival reference data.
+before changing reference data.

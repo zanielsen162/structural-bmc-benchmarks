@@ -1,4 +1,4 @@
-"""Rebuild the retained DIMACS files in memory and compare archival digests."""
+"""Rebuild the retained DIMACS files in memory and compare reference digests."""
 import argparse
 import csv
 import subprocess

@@ -3,7 +3,7 @@
 The two experiments can run independently. Generation writes a binary
 AIGER circuit and its raw DIMACS unrolling for each case. Measurement reads
 those saved files and their sidecars. Both use the Python 3.10+ standard
-library. Neither launches a solver or changes the formulas.
+library. Measurement leaves the generated files unchanged.
 
 From the repository root, run `export PYTHONPATH=src` in your shell.
 Run `python3 -m bmcbench list` to see the pair keys and family names.
@@ -27,8 +27,7 @@ python3 -m bmcbench generate-batch --catalogue benchmarks/catalogue.csv --out ou
 ```
 
 The last command produces 224 bundles, checking every CNF digest against
-the [catalogue](../benchmarks/catalogue.csv). Its historical conflicts and
-decisions columns are unused. A custom depth list uses the [registry
+the [catalogue](../benchmarks/catalogue.csv). A custom depth list uses the [registry
 defaults](../src/bmcbench/registry.py), including pigeonhole capacity K+1.
 For custom parameters use `generate` or `generate-pair` with `--width` for
 the parity graphs or `--capacity` and `--cap` for pigeonhole.
@@ -53,8 +52,7 @@ python3 -m bmcbench measure out/catalogue --out out/catalogue-metrics
 ```
 
 Measurement checks the four input digests, reads AIGER and DIMACS directly
-and checks the frame ranges and shared IDs. It accepts earlier bundles
-with a cached profile and recomputes the statistics from the files.
+and checks the frame ranges and shared IDs. It computes statistics directly from the files.
 The output directory must be new. An incomplete batch or failed checksum
 stops the report before publication. For one case printed as JSON, use
 `python3 -m bmcbench.measure out/held`.
