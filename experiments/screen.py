@@ -169,7 +169,7 @@ def _checks(folder, frames, record, failed, unresolved, cadical, drat_trim):
 
     timeout, runs = record["timeout_s"], record["runs"]
     # --stats prints zero counters that default verbosity can silently omit.
-    base = [str(cadical), "--seed=0", "--stats"]
+    base = [str(cadical), f"--seed={record['seed']}", "--stats"]
     pre = base + ["-P1", "-c", "0", "-o", "pre.cnf", "model.cnf"]
     search = base + ["model.cnf", "proof.drat"]
     for stage, command in (("pre", pre), ("search", search)):
@@ -225,7 +225,7 @@ def _checks(folder, frames, record, failed, unresolved, cadical, drat_trim):
         unresolved.append("raw input changed during checks")
 
 
-def check(folder, frames, sat_control=False, *, cadical, drat_trim, timeout=120):
+def check(folder, frames, sat_control=False, *, cadical, drat_trim, timeout=120, seed=0):
     """Return JSON-ready evidence. The wall timeout is per process.
 
     For a control, accepted means that the SAT witness passed. Main cases
@@ -237,7 +237,7 @@ def check(folder, frames, sat_control=False, *, cadical, drat_trim, timeout=120)
     record = dict(accepted=False, sat_control=sat_control, status="unresolved", reasons=[],
                   up_conflict=None, pre=None, result=None, conflicts=None, decisions=None,
                   drat_verified=None, model_valid=None, sha256={}, tools={}, runs={},
-                  timeout_s=timeout, seed=0, cadical_version=VERSION, cwd="case directory",
+                  timeout_s=timeout, seed=seed, cadical_version=VERSION, cwd="case directory",
                   environment="CADICAL_* removed", solver_py_sha256=sha256(Path(__file__)))
     stale = [name for name in OUTPUTS if os.path.lexists(folder / name)]
     if stale:
