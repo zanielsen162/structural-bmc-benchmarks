@@ -4,7 +4,7 @@ Generate matched bounded model checking instances and study how a structural
 parameter changes across a pair. Each construction has a main UNSAT query and
 a SAT control. The catalogue covers all nine pairs.
 
-[Run and resume the paired experiment](experiments/README.md) · [Proof archive and review status](theory/proofs/README.md)
+[Run and resume the paired experiment](experiments/README.md) · [Theorems and families](theory/theorems.md) · [Definitions](theory/definitions.md) · [Encoding](theory/encoding.md) · [Literature](theory/literature.md)
 
 ## First experiment
 
@@ -25,7 +25,7 @@ minimum strong unit propagation backdoors have sizes 7 and 14. To generate
 a single SAT case, add `--control` to `generate`. Installing with
 `python3 -m pip install -e .` also provides the `bmcbench` command.
 
-[Choose a pair](theory/families.md) · [Worked parity example](theory/groups.md) ·
+[Choose a pair](theory/theorems.md) · [Worked parity example](theory/families/groups/worked-example.md) ·
 [Browse retained comparisons](benchmarks/catalogue.csv)
 
 ## Reading a case

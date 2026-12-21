@@ -32,5 +32,5 @@ The preceding update alone implies these guarded clauses, and they rule
 out the terminal output. The maximum is exactly the sum of 2^(d−1) over
 all groups. Substitution gives 128K and 2^(K+6) + 64(K−1).
 
-See [groups](../src/bmcbench/families/parity.py) for the two XOR orders
-and [the registry](../src/bmcbench/registry.py) for group sizes.
+See [groups](../../../src/bmcbench/families/parity.py) for the two XOR orders
+and [the registry](../../../src/bmcbench/registry.py) for group sizes.

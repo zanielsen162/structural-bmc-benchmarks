@@ -9,7 +9,7 @@ whether it persists across seeds. A tie or reversal is informative.
 This experiment uses CaDiCaL on the raw bounded formulas. It does not run
 a proofdoor solver, compute optimal decompositions or establish that a
 parameter causes a runtime difference. Several properties can change
-together. The [proof archive](../theory/proofs/README.md) describes the bounds.
+together. The [proof archive](../theory/theorems.md) describes the bounds.
 
 ## Preview
 
