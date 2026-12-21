@@ -5,6 +5,8 @@ parameter changes across a pair. Each construction has a main UNSAT query and
 a SAT control. The retained catalogue covers nine pairs. Scalar Path and Grid
 are included as historical baselines.
 
+[Run and resume the paired experiment](experiments/README.md) · [Proof archive and review status](theory/proofs/README.md)
+
 ## First experiment
 
 Use Python 3.10 or newer from the repository root. Generation and regression
