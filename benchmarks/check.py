@@ -1,5 +1,8 @@
 """Rebuild the retained DIMACS files in memory and compare archival digests."""
+import argparse
 import csv
+import subprocess
+from tempfile import TemporaryDirectory
 from hashlib import sha256
 from pathlib import Path
 
@@ -7,7 +10,17 @@ from bmcbench.registry import PAIRS, build
 from bmcbench.core.unroll import dimacs, unroll
 
 
-def check():
+def native_digest(binary, model, depth):
+    # A fresh directory prevents an earlier run from masking missing output.
+    with TemporaryDirectory() as tmp:
+        folder = Path(tmp)
+        model.write_binary(folder / "model.aig")
+        subprocess.run([str(binary), "-bmc", "-k", str(depth), "-cnf", "./", "model.aig"],
+                       cwd=folder, check=True, timeout=120, stdout=subprocess.DEVNULL)
+        return sha256((folder / f"model.{depth}.cnf").read_bytes()).hexdigest()
+
+
+def check(binary=None):
     hashes = []
     with Path(__file__).with_name("catalogue.csv").open() as stream:
         for row in csv.DictReader(stream):
@@ -21,6 +34,8 @@ def check():
                     field = prefix + ("_control" if control else "") + "_sha256"
                     if digest != row[field]:
                         raise ValueError((name, k, capacity, control, digest, row[field]))
+                    if binary and native_digest(binary, m, k) != digest:
+                        raise ValueError(("native mismatch", name, k, capacity, control))
                     hashes.append(digest)
     if len(hashes) != 224 or len(set(hashes)) != 221:
         raise ValueError("Unexpected catalogue coverage")
@@ -28,4 +43,7 @@ def check():
 
 
 if __name__ == "__main__":
-    check()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--simplecar", type=Path, help="also unroll each binary AIG with simpleCAR")
+    binary = parser.parse_args().simplecar
+    check(binary.resolve() if binary else None)
