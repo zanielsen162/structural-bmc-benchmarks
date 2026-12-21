@@ -1,30 +1,75 @@
-# From a transition circuit to a bounded query
+# From a Kripke structure to a BMC instance
 
-[Definitions](definitions.md) · [Families and results](theorems.md) · [Experiment guide](../experiments/README.md)
+[Family index](README.md) · [Definitions](definitions.md) · [Theorems](theorems.md)
 
-The [registry](../src/bmcbench/registry.py) selects a circuit and schedule
-at depth $K$. The [AIGER writer](../src/bmcbench/core/aig.py) and
-[unroller](../src/bmcbench/core/unroll.py) consume the same circuit.
-AIG literals encode inversion in the low bit. DIMACS literals use a sign.
+## 1. The safety property
 
-## First enabled hit
+Let $M=(S,S_0,\delta,L)$ be a Kripke structure over $AP=\{p\}$.
+Here $S$ is the set of states, $S_0$ is the set of initial states,
+$\delta\subseteq S\times S$ is a total transition relation, and
+$L:S\to 2^{AP}$ assigns the propositions true at each state.
+Write $p(v)$ for $p\in L(v)$ and $B(v)=\neg p(v)$ for the bad-state predicate.
+We check $\varphi=\mathbf G p$. A single reachable bad state refutes this property.
 
-For state $s_t$, inputs $x_t$, next-state function $f$ and output $Y_t$,
-the intended query is
+## 2. Unroll the transition relation
+
+Introduce $K+1$ copies $v_0,\ldots,v_K$ of the state. At depth $i$, $v_i$
+records the state **after** $i$ transitions. Let $I(v)$ mean $v\in S_0$
+and $R(v,w)$ mean $(v,w)\in\delta$. A length-$K$ path satisfies
 
 $$
-\operatorname{Init}(s_0)\land
-\bigwedge_{t=0}^{K-1}\bigl(s_{t+1}=f(s_t,x_t)\land\neg Y_t\bigr)
+P_K=I(v_0)\land\bigwedge_{i=0}^{K-1} R(v_i,v_{i+1}).
+$$
+
+The bounded counterexample formula in Appendix C of the project report is
+
+$$
+\mathrm{BMC}^{M,\varphi}_{\le K}=P_K\land\bigvee_{i=1}^{K} B(v_i).
+$$
+
+All initial states here satisfy $p$. For structures with a bad initial state,
+start the disjunction at zero. Totality lets a shorter counterexample extend
+to a path of length $K$. For a fixed machine, the formula is satisfiable
+exactly when some path violates safety by the bound.
+
+## 3. Specify the query exported by this library
+
+Each family describes a transition by choosing a fresh input $x_i$ and
+updating all latches simultaneously. In the Kripke relation the choice is
+existential, $R(v,w)\iff\exists x\;(w=f(v,x))$. In SAT, the bits of $x_i$
+are free variables. Introduce an independent enable $e_i$ and output
+$Y_i=e_i\land B(v_i)$. The exported query is
+
+$$
+F_K=I(v_0)\land
+\bigwedge_{i=0}^{K-1}
+  ((v_{i+1}=f(v_i,x_i))\land\neg Y_i)
 \land Y_K.
 $$
 
-When $Y_t=e_t\land B_t$, an earlier low enable can mask a true $B_t$.
-At depth two the output units are $\neg Y_0,\neg Y_1,Y_2$.
-The terminal chunk still contains update gates. No extra state is queried.
-SAT controls change the circuit as described by each family and retain
-the same timing convention.
+For a given path, set earlier enables low and $e_K=1$. The query then
+checks $B(v_K)$ regardless of earlier labels. An earlier violation that
+disappears before $K$ suffices for the report's disjunction but may fail
+this endpoint check. For the same machine, disjoining endpoint queries
+at depths 1 through $K$ recovers the bounded reachability test. Rebuilding
+a different machine at each depth can change the question.
 
-## Exact clause layout
+### Example at depth two
+
+In [Original Pigeonhole](families/pigeonhole/original-kripke.md), choose
+$C=3$. The path begins at $(0,\varnothing,1)$. Choosing holes 1 and 2
+successively gives $(1,\{1\},1)$ and $(2,\{1,2\},1)$. Validity holds,
+but the final occupied set exceeds $[1]$, so $p$ holds. Choosing hole 1
+twice keeps the occupied set small but clears validity. Neither path can
+make $Y_2$ true. The SAT control allows $[2]$ and accepts the first path.
+
+## 4. Translate the Boolean machine into CNF
+
+The [registry](../src/bmcbench/registry.py) fixes the parameters before
+unrolling. Each state bit becomes a latch and each choice bit a primary
+input. The [AIGER writer](../src/bmcbench/core/aig.py) encodes negation
+in the low bit. The [unroller](../src/bmcbench/core/unroll.py) represents
+negation by the sign of a DIMACS literal.
 
 1. Reset units occur only at the start of the first chunk. Traverse output
    logic then next-state logic in latch order. Shared gates are visited once.
@@ -42,6 +87,28 @@ The [case bundle](../src/bmcbench/artifacts.py) records the signed maps,
 one-based clause ranges, gate order and interface IDs in `frame-map.json`.
 Comments and the header do not count as clauses. Proofs depend on this
 representation. Preprocessing can change the graph, supports and cuts.
+
+### Why the translation preserves the query
+
+Given a path and its choices, evaluate the gates in topological order.
+The AND clauses force their values. Reset units fix the first state and
+the signed substitutions carry each update into the following frame.
+Conversely, reading any satisfying assignment in that order reconstructs
+a path and the required output values. The terminal update gates also
+have a consistent evaluation, although their results need no successor.
+Thus the raw CNF and the endpoint query agree on satisfiability.
+
+## 5. Read the structural proof
+
+At depth two, chunks $A_1,A_2,A_3$ contain the logic at times 0, 1, 2
+and output units $\\neg Y_0,\\neg Y_1,Y_2$, respectively. At the first cut,
+count actual variable IDs shared by $A_1$ and $A_2\\land A_3$. A stored
+bit can be an alias of a gate or input. Counting state components alone
+can miss that distinction.
+
+Two circuits can implement the same transition relation with different
+graph widths or propagation behavior. Each construction note therefore
+specifies the Boolean wiring used by its companion proof.
 
 ## Shared parity machine
 
