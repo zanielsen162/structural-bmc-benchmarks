@@ -24,3 +24,31 @@ class Planning(unittest.TestCase):
         rows[0]["status"] = "fail"
         result, = summarize(rows)
         self.assertIsNone(result["median_right_minus_left_conflicts"])
+
+    def test_checkpoint_and_partial_report(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from experiments import sweep
+        from experiments.report import report
+        # No real generator, unroller, measurement or solver is used here.
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            args = SimpleNamespace(out=root, timeout=10, cadical=None, drat_trim=None)
+            case = next(cases("backdoor", [3]))
+            folder = root / case.key / "bundle"
+            folder.mkdir(parents=True)
+            (folder/"model.cnf").write_text("placeholder")
+            sweep.save(root/"config.json", dict(pair="backdoor", depths=[3]))
+            sweep.save(root/"seeds.json", 1)
+            result = dict(seed=0, status="pass", runs={}, sha256={
+                "model.cnf": sweep.sha256(folder/"model.cnf")})
+            with patch.object(sweep, "build"), patch.object(sweep, "measure", return_value={}), \
+                    patch.object(sweep, "unroll", return_value=([], {}, {}, 0)), \
+                    patch.object(sweep, "check", return_value=result) as fake:
+                for _ in range(2):
+                    self.assertEqual(sweep.trial(args, case, 0), result)
+                fake.assert_called_once()
+            report(root)
+            self.assertEqual((root/"trials.csv").read_text().count("pending"), 3)
