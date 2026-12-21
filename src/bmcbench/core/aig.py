@@ -1,4 +1,6 @@
 """AIGER primitives adapted from the CSE 216 planted-instance generator."""
+
+
 class AIG:
     """Binary AND gates with AIGER literals. Constants are 0 and 1."""
 
@@ -124,8 +126,3 @@ def close_check(model, condition):
     model.next[model.latches["hit"]] = model.all((
         model.inputs["close"], closed ^ 1, model.latches["started"], condition,
     ))
-
-# general function for the grid and path construction
-# both have the same number of vertices for specified unrolling depth
-def dimacs(literal):
-    return (-1 if literal & 1 else 1) * (literal // 2)
