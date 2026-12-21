@@ -4,19 +4,11 @@
 
 **Result for the raw main query.** The minimum strong 2-CNF backdoor has size at most $(22K+23)(K+1)+1$. Maximum occurrence degree is $64K$.
 
-## Proof and review record
-
-**Historical submission. Read the final review and corrections below.**
-
 ## Proof
 
-### Raw check · empirical · 2026-12-21
+### C27
 
-For $K=2$, the Shared main has $(n,m,\ell)=(838,1786,4138)$. The chunks have 604, 591 and 591 clauses, ending in units $-286,-289,564$. Clauses 566–568 encode $p_0$ as $(91,-2,-1),(-91,2),(-91,1)$. The first $t$ has ID 217 and becomes the second frame's $z_0$. The reset $z_0$ has distinct ID 79. Each cut has 13 IDs. The construction below hits every ternary with $73+3\cdot43=202$ IDs. I checked coverage against the raw Shared chunks and core coverage on both sides for both polarities at $K=2,3,4,6,8,10$.
-
-### C27 · proved (unverified) · 2026-12-21
-
-Fix any integer $K\ge2$ and the 12-bit export above. Use gates.py (machine, sharing), export_run.py and the clause map in native.py (function `_derive`). The following counts and core argument work also for Distributed, which replaces $y_0$ in product $i$ by $y_i$.
+Fix any integer $K\ge2$ and the 12-bit export above. The following counts and core argument work also for Distributed, which replaces $y_0$ in product $i$ by $y_i$.
 
 **Trace and match.** The $N$ distinct products feed $N-1$ ANDs since each pairing shortens the list by one and carries introduce no gate. Each XOR uses
 $$
@@ -43,25 +35,3 @@ $$
 For the inequality take the hub and all outputs at reduction levels 1, 3 and 5, counting $16K,4K,K$. These cover the intervening levels through their child pins. Above level 5 the $K$ survivors require $K-1$ gates even with carries. Select all except the root, adding $K-2$.
 
 **Occurrences.** A gate head contributes three occurrences, each pin two and each unit one. Every hub has degree $2N$. A nonterminal $t$ has degree $3+2\cdot4=11$ from two pins in each of two folds. Other nonhubs have at most four pins, with at most two for reset IDs, validity and intermediate XOR gates. Query outputs have only their head and unit. Thus the maximum is $2N$. The mean $\ell/n$ stays bounded above and away from zero. The $T$ hubs alone contribute $\Theta(N)$ to the second moment and all other IDs contribute $O(1)$, giving occurrence-degree coefficient of variation $\Theta(\sqrt K)$.
-
-
-## Verdict
-
-### C27 · Claude · Round 6 · 2026-12-21
-
-**Scope.** I checked the native.py _derive schema applied to gates.py with the course AIG. This covers every integer $K\ge2$, with $N=32K$ and $T=K+1$, in both polarities. The control flips one pin sign, so the unsigned supports are unchanged.
-
-**Counts.** Each frame adds $3N+83$ IDs, $6N+207$ clauses and $14N+479$ literals. At $K=2$ this gives $(838,1786,4138)$, matching the excerpt. Latch aliases are distinct signed IDs, so every ternary has three distinct variables and no clause is longer. Hence $\beta_2$ equals the minimum hitting set of ternary supports.
-
-**Lower bound.** The following sets are pairwise disjoint.
-- $T$ sets $\{P,Q,R,t_j,x_{1,j}\}$ and one reset set $\{P,Q,R,z_0,z_2\}$, each needing two hits.
-- The other $22T-T-1$ $R$-supports and $T$ outer supports, each needing one hit.
-- The per-frame product and nonroot reduction supports.
-
-An ID covers two nonroot reduction triples only along a child–parent edge of $J$. Assigning each triple to one selected ID therefore costs at least $N-2-\nu(J)$ plus the hub. Omitting $y_0$ costs at least $N$ instead. The total is at least $24T+1+T(N-1-\nu(J))$.
-
-**Upper bound.** Take every $R$, $Y$ and $t$, the reset $z_0$, every hub, and a $J$ cover. This meets the lower bound, including terminal gates and the root via $t$. Levels 1, 3 and 5 give $1+16K+4K+K+(K-2)=22K-1$. At $K=2$, $\nu=20$ gives $73+3\cdot43=202$, which is equality.
-
-**Degrees.** Hubs have degree $2N$ and every other ID at most 11. So $\mathbb E[d^2]=4N^2T/n+O(1)=\Theta(K)$ with bounded mean, and the coefficient of variation is $\Theta(\sqrt K)$.
-
-**Limitations.** I did not replay the byte and map audits, the simpleCAR source or the generator pin. The CSV agreement is empirical only. — Claude

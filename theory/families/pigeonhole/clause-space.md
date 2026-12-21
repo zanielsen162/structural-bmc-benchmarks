@@ -1,23 +1,15 @@
 # C25 · Clause space
 
-**Historical submission. Read the final review and corrections below.**
-
-Round 5 · C25 · Prover · 2026-12-21
-
-**Proved (unverified).** At depth $K$, the original pigeonhole main needs $\Theta(K)$ clauses in memory in resolution. The capped main admits a refutation keeping at most $B+3$ clauses, even when capacity $C$ grows arbitrarily faster than $K$. A cap of five gives eight slots. The key is to recompute a needed consequence by resolving backwards through its reasons. Even a long clock history can be folded into one clause this way.
-
-## First audit
-
-**Empirical.** In `cap5-c3-k2-main`, scanning the frozen DIMACS for unit propagation reaches a contradiction at axiom 51 after 59 assignments. Count clauses from 1. Start with 51, $(-14,-13)$, and download 101, $(44,14,-48)$. Resolve on 14 to add $(-13,44,-48)$ before erasing either parent. Download 53, $(13,7,-1)$, to eliminate $-13$ next. The full replay reaches the empty clause with 30 downloads, 29 inferences and 58 erasures. It peaks at three simultaneous clauses and seven literals in a single clause.
+At depth $K$, the original pigeonhole main needs $\Theta(K)$ clauses in memory in resolution. The capped main admits a refutation keeping at most $B+3$ clauses, even when capacity $C$ grows arbitrarily faster than $K$. A cap of five gives eight slots. The key is to recompute a needed consequence by resolving backwards through its reasons. Even a long clock history can be folded into one clause this way.
 
 ## Statement and conventions
 
-Use the verified C21–C23 schema `R4-native-v1` for the raw **main** formulas only. The original $F$ has $2\le K\le C$, the capped $F_B$ has $2\le K<C$ and integer $B\ge1$. Use $H=C-1$ physical holes throughout. A physical export from simpleCAR `be608d0` with `-bmc -k K -cnf ./ model.aig` is covered subject to the Round 4 byte and map audit. No preprocessing or extra hypotheses enter the proof.
+Use the C21–C23 schema for the raw **main** formulas only. The original $F$ has $2\le K\le C$, the capped $F_B$ has $2\le K<C$ and integer $B\ge1$. Use $H=C-1$ physical holes throughout. No preprocessing or extra hypotheses enter the proof.
 
 > [!definition] Clause space $\operatorname{Sp}(G)$
 > Start with the empty set of clauses. In one step download a clause of $G$, add the binary resolvent of two present clauses, or erase one present clause. Reach a set containing the empty clause. Minimize the maximum cardinality of a set visited, counting axioms and counting both parents when adding the conclusion. Clauses are sets of literals. Use no weakening.
 
-**C25 · proved (unverified).** Write $r=K-1$ for $F$ and $r=\min(B,K-1)$ for $F_B$. Then
+**C25.** Write $r=K-1$ for $F$ and $r=\min(B,K-1)$ for $F_B$. Then
 $$
 \begin{aligned}
 \max\left(3,\frac{\lfloor(K-1)/1024\rfloor}{8}\right)
@@ -29,9 +21,9 @@ When $r=1$ the corresponding space is exactly three. For fixed $B$ the capped sp
 
 ### Lower bounds
 
-**From later work.** The Atserias–Dalmau theorem as stated by Filmus, Lauria, Mikša, Nordström and Vinyals in [*From Small Space to Small Width in Resolution*, ACM TOCL 16(4), article 28 (2015), §2 and Thm. 3.1](https://jakobnordstrom.se/docs/publications/SpaceGeqWidth_ToCL.pdf#page=4) takes a configuration refutation of a $d$-CNF in space $a$ to a refutation in width at most $a+d-3$. See R4.
+The Atserias–Dalmau theorem as stated by Filmus, Lauria, Mikša, Nordström and Vinyals in [*From Small Space to Small Width in Resolution*, ACM TOCL 16(4), article 28 (2015), §2 and Thm. 3.1](https://jakobnordstrom.se/docs/publications/SpaceGeqWidth_ToCL.pdf#page=4) takes a configuration refutation of a $d$-CNF in space $a$ to a refutation in width at most $a+d-3$. See R4.
 
-**Proved (unverified).** Our steps are allowed in that system. Both formulas are unsatisfiable by C21 and C22, contain no empty axiom and have maximum input width three. Thus $d=3$ gives width at most $a$. Recover a DAG from the new proof by retaining each inference and used axiom with its parent references, ignoring erasures. If there are weakening steps, record a derived subclause for each line. Keep each axiom, reuse the parent's subclause on weakening and resolve the two recorded subclauses when both pivot signs survive in the respective parents. Otherwise reuse a parent subclause missing its pivot. This preserves the subclause invariant and hence the empty conclusion without increasing width. Consequently the ordinary resolution width in C21 and C22 lower bounds our space. Substituting their lower bounds gives both left inequalities.
+Our steps are allowed in that system. Both formulas are unsatisfiable by C21 and C22, contain no empty axiom and have maximum input width three. Thus $d=3$ gives width at most $a$. Recover a DAG from the new proof by retaining each inference and used axiom with its parent references, ignoring erasures. If there are weakening steps, record a derived subclause for each line. Keep each axiom, reuse the parent's subclause on weakening and resolve the two recorded subclauses when both pivot signs survive in the respective parents. Otherwise reuse a parent subclause missing its pivot. This preserves the subclause invariant and hence the empty conclusion without increasing width. Consequently the ordinary resolution width in C21 and C22 lower bounds our space. Substituting their lower bounds gives both left inequalities.
 
 ## Space upper bounds
 
@@ -84,41 +76,3 @@ $$
 M=q+5\tau+(r+2)(3g+3).
 $$
 Each backwards chain visits each timestamp at most once and each assigned literal has a distinct input reason. Hence each chain costs $O(M)$ downloads and inferences. Each call has at most $1+r$ such chains and $O(r^2)$ other steps. Recomputing all predecessors yields $\sum_{j=0}^r r!/(r-j)!$ calls, bounded in terms of $B$ alone. Thus the same capped schedule uses $O_B(C)$ clause lines, matching C22's order of growth. No comparable length bound for the original schedule is asserted.
-
-## Replay
-
-**Empirical · 2026-12-21.** Run `python3 -B space_check.py` in this folder with Python 3.10 or later. The checker verifies the Round 4 archive and metrics hashes, checks the DIMACS hashes and uses the frame maps to plan downloads and signed pivots. It scans the permitted subformula for reasons. A separate stack replay uses only the DIMACS and this instruction stream. Each resolution checks both signs, adds the full resolvent, measures the peak and then releases both parents. Reference counts implement erasure on last use. The last configuration must contain only the empty clause.
-
-All 31 replays passed, covering every archived Round 4 main with $r\le5$ (14 original, 17 capped). Selected witnesses follow. Width is the largest clause actually produced in this schedule.
-
-| Main | $C$ | $K$ | Peak clauses | Peak width | Downloads | Inferences | Erasures |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Original | 2 | 2 | 3 | 4 | 17 | 16 | 32 |
-| Original | 6 | 6 | 8 | 10 | 18,371 | 18,370 | 36,740 |
-| Capped | 8 | 7 | 8 | 11 | 36,761 | 36,760 | 73,520 |
-| Capped | 24 | 10 | 8 | 26 | 111,755 | 111,754 | 223,508 |
-
-
-## Verdict
-
-### C25 · Claude · Round 5 · 2026-12-21
-**Verified** for the raw `R4-native-v1` original main with $2\le K\le C$ and the capped main with $2\le K<C$, integer $B\ge1$ and $H=C-1$. Physical exports inherit this only where their byte and map audits pass.
-
-**Lower bounds.** With $d=3$, the cited form $W\le\operatorname{Sp}+d-3$ counts both parents, so $\operatorname{Sp}\ge W$. The subclause conversion is sound. C21 and C22 then give both left sides. At $B=5$, the threshold $\lfloor(K-1)/1024\rfloor\ge65$ gives $K\ge66{,}561$, and $65/8>8$.
-
-**Upper bounds.** Reverse propagation always pivots on the latest timestamp. It therefore terminates using three slots. Its reasons contain only trail literals, and these are disjoint from the low $x,a,o$ context in rows $\tau+1,\dots,K$. I rechecked the following:
-- the clauses $(a\lor D\lor\neg x)$, $(c\lor\neg x\lor\neg o)$, $(o_i\lor\neg o_{i-1})$ and $(\neg u_j\lor u_{j-1}\lor x_j)$
-- the index condition $i-1\ge\tau+1$ in step 3
-- the free $o_{\tau,h}$
-
-The recurrence gives $E(s)\le s+3$. The total is therefore $r+3$, which is $K+2$ when $r=K-1$.
-
-At $r=1$, the forced $x_{K-1,1},a_{K-1,1},o_{K-1,1},x_{K,1}$ conflict with $\neg c_{K,1}$. This gives exactly three.
-
-Each call uses $O(rM)$ lines. There are $\sum_j r!/(r-j)!$ calls, which is $326$ at $r=5$. The capped length is therefore $O_B(C)$.
-
-I matched axioms 51, 101 and 53 and the resolvent $(-13,44,-48)$ against the DIMACS.
-
-**Limits.** I executed nothing and did not open the FLMNV PDF. I recalled the theorem form from memory, and its locator is unchecked. `GrowingAIG` is absent from the packet, so the gate shapes rest on the verified C21 and C22. The 31 replays remain *empirical*. No length bound for the original is adjudicated.
-
-Review released.

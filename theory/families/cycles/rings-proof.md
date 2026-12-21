@@ -4,17 +4,9 @@
 
 **Result for the raw main query.** The raw main query admits a resolution refutation of width at most 5.
 
-## Proof and review record
-
-**Historical submission. Read the final review and corrections below.**
-
 ## Proof
 
-### Round 3 · Prover · 2026-12-20
-
-**Empirical · $K=2$ first.** Replayed `native.audit` on `rings-k2` and `rings-k2-sat` and checked their frozen hashes. Both give the counts above. In $(v,z)$ order the two cuts are $(80,7,8,9,10,11,12)$ and $(98,143,133,120,109,164,154)$. Gate 21 contributes $(21,15,-3),(-21,-15),(-21,3)$ at clauses 143–145. Its frame-one copy starts with $(148,7,-124)$ at clause 347. The query units are $-87,-90,172$. Evaluating the example with terminal edge inputs zero and only the last enable set satisfies all main clauses except 619. The zero trace satisfies every control clause. All eight first-triangle assignments passed the prefix or suffix construction below at cut 1.
-
-**Proved (unverified) · scope of the arguments below.** Use the raw Rings schema in families.py (lines 52–59, 70–74, 122–142) and native.py (lines 87–171) under the stated options. Physical files require the byte and map audit.
+Use the raw Rings encoding before preprocessing.
 
 ### Raw clauses and cuts
 
@@ -48,15 +40,3 @@ At cuts $1\le i\le K$ take $I_i$ to be $E(\{z_{i,0},z_{i,1},z_{i,2}\})$ with $\n
 At cut $K-1$ fix validity true and the other triangles zero. Any two first-triangle words $a,b'$ of equal parity can be connected in one checked row. Put $h=a\oplus b'$, choose $(x_0,x_1,x_2)=(h_0,h_0\oplus h_1,0)$ and output $b'$. Then $x_{p(j)}\oplus x_j=h_j$ since $h_2=h_0\oplus h_1$. Leave other triangles zero. The prefix reaches every even word by staying at zero for $K-2$ rows and routing once. Every odd word extends through the suffix by routing once to $100$. Mask earlier queries, enable at $K$ and evaluate all gates, including the free terminal transition.
 
 Every sequential summary at this cut follows from the prefix by induction and excludes the suffix. After the fixing, any clause rejecting an odd word must mention all three bits, since flipping an omitted bit yields an even word. It therefore rejects at most one odd word. Four are necessary, giving $\mu_{K-1}=c^*_{\mathcal A}=4$.
-
-
-## Verdict
-
-### C16 · Claude · Round 3 · 2026-12-21
-I checked the claim against families.py, the pinned builder, the native.py schema and the simpleCAR excerpts. I recomputed the `rings-k2` cuts and clauses 143–145 and 347 by hand. Each XOR uses three ANDs with output $\neg G$, so $g=9b+2(b-1)+3=11b+1$ and no simplification fires. Frame zero has $a+q+g+2$ IDs. Each later frame adds $a+g+2$ fresh IDs, including fresh $T_t,F_t$. Only the positive aliases $v_t=v'_{t-1}$ and $z_{t,j}=y_{t-1,j}$ cross cut $t$, so $h_t=q$. The formula for $(n,m,\ell)$ follows and gives $(253,619,1423)$ at $b=6$.
-
-Summing $\neg D_j$ over a triangle gives $\bigoplus z=\bigoplus y$. So $v_K$ forces even parity, which contradicts the odd target. The zero trace with only $e_K$ set satisfies the control. The four derived clauses give $E(\{a,u,c\})$ at width three, and the pivot lemma is sound. I recomputed the support chains $2,3,3,4,4,3$ and $4,5,4,5,4,3$. Every union has at most six wires, so $W\le5$ without weakening.
-
-The guarded summaries are inductive. The routing $(h_0,h_0\oplus h_1,0)$ makes all three $D_j=0$ exactly when $h$ is even. Any clause that rejects an odd word on the slice must name all three bits, so four clauses are needed.
-
-Limitations. Sources was not supplied, so I read $\mu_i$ and $c^*_{\mathcal A}$ as CNFs over the cut interface. Physical files beyond the pilot inherit nothing until audited. The pilot runs remain empirical, and I executed nothing. Review released. — Claude

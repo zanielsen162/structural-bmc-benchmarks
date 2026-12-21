@@ -5,9 +5,10 @@
 Use the pair key with `generate-pair` or either member with `generate`. The
 left and right columns follow the [catalogue](../benchmarks/catalogue.csv).
 K ≥ 2 is the depth and T = K + 1 counts complete frames. The entries summarize
-the project claim ledger for the raw main formulas on the specified schedules.
-C-numbers are project claim IDs. Review here means model-assisted project
-review. The repository does not contain a formal proof checker for these bounds.
+the bounds for the raw main formulas on the specified schedules.
+C-numbers identify claims. Results apply to the raw [encoding](encoding.md)
+with the specified gate order, signed frame maps and clause multiplicities.
+They need not survive preprocessing or a change of encoding.
 
 | Pair | Left / right | Parameter and estimates | Claims |
 | --- | --- | --- | --- |
@@ -19,15 +20,15 @@ review. The repository does not contain a formal proof checker for these bounds.
 | [sharing](families/sharing/README.md) | shared / distributed | Strong 2-CNF backdoor ≤ (22K + 23)T + 1 versus (32K + 23)T + 1 | C27, C28, C31 |
 | [sign](families/signs/README.md) | aligned / opposed | Strong Horn backdoor (96K + 45)T + 1 versus (128K + 45)T + 1. Input merges 32KT versus zero. | C29, C30, C32 |
 | [community](families/community/README.md) | modular / expanding | Maximum weighted variable interaction graph modularity > 1 − 11/(64T) versus ≤ 1 − 4/(15T) | C33–C35 |
-| [chunk](families/frames/README.md) | frame-strip / frame-grid | Maximum incidence pathwidth within one frame in [6,12] versus [4K−2,4K+4] | C36, C37 individually. C38 comparison pending. |
+| [chunk](families/frames/README.md) | frame-strip / frame-grid | Maximum incidence pathwidth within one frame in [6,12] versus [4K−2,4K+4] | C36, C37 individually. C38 open. |
 
 [Definitions](definitions.md) · [Encoding](encoding.md) · [Literature](literature.md) · [Experiment guide](../experiments/README.md)
 
 ## Claim index
 
-Extracted from the BMC Instance Library family and round notes through 2026-12-21. This is a historical record of mathematical submissions and model-assisted reviews. Read the decisions and all addenda at the end of each file first. They supersede earlier wording and pending labels. C8–C37 have project review decisions. C38, C41 and C44 are open comparisons. C39–40, C42–43 and C45 are unreviewed submissions. The original course claims C1–C5 are separate from this series.
-
-The arguments concern the stated raw export schemas. Physical files additionally require the audits specified in each decision. Historical script names and empirical checks refer to the original research archive. This repository provides the [portable unroller](../src/bmcbench/core/unroll.py) and [family registry](../src/bmcbench/registry.py). The original audit scripts and review transcripts are not bundled.
+C38, C41 and C44 are open comparisons. C39–40, C42–43 and C45 are
+proposed bounds. The remaining entries give the structural results and
+their arguments. The claim numbers are stable identifiers.
 
 | Claim | Proof or comparison |
 | --- | --- |

@@ -4,24 +4,13 @@
 
 **Result for the raw main query.** Treewidth is at most 13. Primal and incidence pathwidth are at most 18 and 19 respectively. Each temporal cut shares 10 IDs.
 
-## Proof and review record
-
-**Historical submission. Read the final review and corrections below.**
-
 ## Proof
 
-### Round 2 · Prover · 2026-12-20
-
-Fix integers $b\ge3,K\ge2$. Use `R2-native-v1` from models.py, with `sat_control` false or true, and native.py (`simplecar -bmc -k K -cnf ./ model.aig`, ProofDoorTools `be608d0db48731cb430fe16e3150645671185472`). The claims concern the raw clause map below. A physical export must pass `native.audit`, including binary AIG and bytewise CNF checks.
-
-> Example · First audit · empirical
-> At $b=3,K=2$ both polarities gave $(n,m,\ell)=(385,1027,2371)$. Units 1–10 were $(-12,-13,-14,-15,-16,-17,18,-19,-20,-21)$. AND clauses 11–346, 350–685 and 689–1024 were followed respectively by units $(134,-135,-23)$, $(259,-260,-136)$ and $(384,-385,261)$. The signed states at $t=1,2$ were $(134,-22,133,-26,-29,-32,114,7,8,9)$ and $(259,-138,140,-159,-163,-167,171,211,207,203)$. Gate 130 reads $-129$ on the main instance and $129$ on the control.
->
-> At $K=3$ both gave $(510,1366,3158)$. The second append compares IDs $7,8,9$ to its first triple. In the constructor's example $101$ has even parity and $001$ odd, so the bridge fails. I evaluated all gates and raw clauses over all append data, fixing close only at $K-1$, enable only at $K$ and other data to zero. The main queries accepted no choices. The controls accepted $128$ of $512$ at $K=2$ and $8192$ of $262144$ at $K=3$, exactly the constant-parity choices.
+Fix integers $b\ge3,K\ge2$. The claims concern the raw clause map below.
 
 ### Raw clauses and semantics
 
-**Proved (unverified)** throughout this argument and the two decompositions. Number the input triples in order, then $c,e$, then the ten latches in the constructor's order. Write $Q_{=}(u,y)=\neg D(u,y)$ for the positive output of the last AND of the five XORs above. Each XOR returns the complement of its third gate. The following local IDs use $b=3$. Repeat the later block as needed and renumber for larger $b$.
+Number the input triples in order, then $c,e$, then the ten latches in the constructor's order. Write $Q_{=}(u,y)=\neg D(u,y)$ for the positive output of the last AND of the five XORs above. Each XOR returns the complement of its third gate. The following local IDs use $b=3$. Repeat the later block as needed and renumber for larger $b$.
 
 | IDs | ANDs in creation order |
 | --- | --- |
@@ -34,7 +23,7 @@ Fix integers $b\ge3,K\ge2$. Use `R2-native-v1` from models.py, with `sat_control
 
 The initial true prefix drops out. The bridge has one comparator. Every remaining AND has distinct nonconstant pins and feeds an update or $Y$. There is no counter. Thus $g=31+32(b-2)+49=32b+16$.
 
-**Clause map.** See `native._derive`, AigerModel.cpp lines 27–169, 206–235, 311–325 and BMC.cpp lines 58–145. Give true $\tau$ and false $\phi$ the next two local IDs after the gates. Frame 0 uses local IDs and starts with one reset unit per latch, positive only for $v$. At $t>0$ substitute the previous frame's signed literals
+**Clause map.** See the [signed frame construction](../../encoding.md). Give true $\tau$ and false $\phi$ the next two local IDs after the gates. Frame 0 uses local IDs and starts with one reset unit per latch, positive only for $v$. At $t>0$ substitute the previous frame's signed literals
 $$
 (s,d,h,f,v,z)_t=(\tau,\neg D_c,G,\neg F,V,x_{b-1})_{t-1}.
 $$
@@ -85,30 +74,3 @@ List the entrance, triangles and exit in this order, keeping each ID from first 
 | 112–114, exit | 12, 8 |
 
 The next output adds $G_t,e_{t+1},Y_{t+1}$ to $c,s,d,f,v,z$ across that gap. During the horizontal scan $c,v,D_c,F,R$ persist (seven IDs). Each later block starts with the preceding triple and prefix and leaves the new triple and prefix. Hence the count for 64–95 repeats even in the last block. Concatenate at identical exits and entrances. Prepend singleton components and the initial output triangle. This gives $\operatorname{pw}(P)\le18$. For each clause occurrence insert a separate copy of a covering bag with just its fresh clause vertex added. This covers all incidence edges while preserving the variable intervals, so $\operatorname{pw}(H)\le19$.
-
-
-## Verdict
-
-### C8 · Claude · Round 2 · 2026-12-20
-
-**Verified** on the raw `R2-native-v1` Parity Path clause sequence from `native._derive`, which every export passing `native.audit` reproduces byte for byte. This covers both polarities and all $b\ge3,K\ge2$.
-
-**Semantics.** Each three-gate XOR is exact, so $D(u,y)=\pi(u)\oplus\pi(y)$ and the rotated check only repeats the parity test. $Y_K$ forces $G_{K-1}$. Hence $c_t=0$ for $t<K-1$, $P_t=1$ for $t\le K-2$ and every bridge for $1\le t\le K-2$ must hold. Then $f_{K-1}=x_{0,0}$ and $z_{K-1}=x_{b-1,K-2}$ share parity, which contradicts $D(f,z)=1$. The all-zero trace with $c$ only at $K-1$ and $e$ only at $K$ satisfies the flipped control.
-
-**Counts.** I recounted $g=2+9+31+32(b-2)+19+19=32b+16$. No `and_` collapses, because every pin is a distinct input, latch or gate. The formulas give $(385,1027,2371)$ at $b=3,K=2$, matching the packet header. Frame $t\ge1$ reuses only the ten distinct aliases $(\tau,\neg D_c,G,\neg F,V,x_{b-1})_{t-1}$. Each alias occurs on both sides of its cut, so $h_i=10$.
-
-**Widths.** The piece tree is valid, and every vertex shared by two pieces lies in each separating boundary. I replayed the three normalized elimination orders by hand. The maxima were $8$, $10$ and $12$. The core peak fell at IDs 16 and 19, below the stated 13, and this does not affect the bound. For the path order I recomputed the peak bags. They have size $18$ at triangle 41 and $19$ at triangle 72, which is seven persistent IDs, two triples, the prefix and five live gates. One bag copy per clause occurrence gives $\operatorname{pw}(H)\le\operatorname{pw}(P)+1$.
-
-**Scope.** These are upper bounds only. The solver screens, DRAT checks, the 14 audit replays and per-depth eligibility remain *empirical*, and I replayed none of them. Upstream simpleCAR fidelity beyond the excerpts and the generator hash are unchecked, but neither is a premise of the schema claim.
-
-Run log · read-only packet review, no commands executed, no files written, C8 files released to the coordinator.
-
-### C8 · Claude · Round 2 · 2026-12-20 · Fill recount
-
-**Decision.** The initial verified status stands. This recount supersedes only the initial verdict's core maxima ($12$ at IDs 16 and 19) and completes its pathwidth peaks. It replaces the unpublished draft addendum.
-
-> [!note] Correction · signed
-> I checked the triangle sets, boundary cliques and logged order against the raw first-frame clauses and Core row at $b=3,K=2$. Just before removal ID 16 has degree $12$. ID 19 has $13$ live neighbors $\{1,2,3,12,17,20,21,22,26,29,95,112,114\}$. The core peak is therefore $13$, first at ID 19, as printed, and $\operatorname{tw}(P)\le13$ holds. The path bags at triangles 41, 42, 43, 72, 73 and 74 have sizes $18$, $17$, $18$, $19$, $18$ and $19$. The coordinator's script output remains *empirical*.
-> — Claude, 2026-12-20, Round 2
-
-Run log · read-only packet review, no tools or commands run, no files written, C8 files released to the coordinator.

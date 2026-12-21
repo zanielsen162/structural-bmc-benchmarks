@@ -17,9 +17,9 @@ How much proof complexity remains if only a fixed prefix of holes is usable? Eac
 
 For fixed cap and $C=K+1$, Capped has linear length and bounded width and clause space. Original has exponential length and linear width and clause space. At $K=7$ the two limits are 5 and 6. The fixed $C=24$ catalogue rows are separate finite comparisons. The asymptotic statement uses growing capacity.
 
-Use `--capacity` and `--cap` to change the schedule. Read the C23 boundary addendum in [Original](original-proof.md) alongside the comparison.
+Use `--capacity` and `--cap` to change the schedule. See [C23](comparison.md) for the small-depth bounds.
 
-## Proofs and review status
+## Proofs and related bounds
 
 - [C21 · Pigeonhole](original-proof.md)
 - [C22 · Capped Pigeonhole](capped-proof.md)

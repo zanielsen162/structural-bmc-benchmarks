@@ -15,9 +15,9 @@ Can the sign of one wire per gadget change Horn distance? Both machines feed $32
 
 ## Horn backdoors and merge count
 
-With $T=K+1$, the exact strong Horn minima are $(96K+45)T+1$ and $(128K+45)T+1$. The input merge counts are $32KT$ and zero. At $K=3$ this gives 384 versus zero merges. Count a resolvable pair once even when multiple pivots are possible. Read the C30 and C32 pivot corrections in Opposed.
+With $T=K+1$, the exact strong Horn minima are $(96K+45)T+1$ and $(128K+45)T+1$. The input merge counts are $32KT$ and zero. At $K=3$ this gives 384 versus zero merges. Count a resolvable pair once even when multiple pivots are possible.
 
-## Proofs and review status
+## Proofs and related bounds
 
 - [C29 · Aligned Gates](aligned-proof.md)
 - [C30 · Opposed Gates](opposed-proof.md)

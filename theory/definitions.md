@@ -64,7 +64,7 @@ A refutation ends in the empty clause. **Length** counts lines including
 used axioms. **Width** is the greatest line size. **Clause space** counts
 the peak number of simultaneously stored clauses when axioms can be
 downloaded and lines erased. Each optimum minimizes its own measure.
-A DRAT file's byte length is a separate empirical statistic.
+
 
 Occurrence degree counts clause occurrences containing an ID. For every
 unordered pair of clauses containing a complementary pair, count the pair

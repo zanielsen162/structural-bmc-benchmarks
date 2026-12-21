@@ -30,4 +30,4 @@ CNF. The pair column links to the comparison and additional results.
 | [Frame Strip and Frame Grid](families/frames/README.md) | [Frame Strip](families/frames/strip-kripke.md) | [Proof for Frame Strip](families/frames/strip-proof.md) |
 | [Frame Strip and Frame Grid](families/frames/README.md) | [Frame Grid](families/frames/grid-kripke.md) | [Proof for Frame Grid](families/frames/grid-proof.md) |
 
-[Definitions](definitions.md) · [Theorems and review status](theorems.md) · [Literature](literature.md)
+[Definitions](definitions.md) · [Theorems and open claims](theorems.md) · [Literature](literature.md)

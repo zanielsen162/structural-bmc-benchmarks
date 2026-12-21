@@ -1,18 +1,12 @@
 # C42 · Held control
 
-**Unreviewed submission.**
+**Proposed bound.** This claim remains open.
 
-Round 10 · C42 · Prover · 2026-12-21
-
-**Proved (unverified).** The Held Word control needs exactly four assigned IDs for UP to certify satisfaction at any integer depth $K\ge2$. The first word has seven independent bits. Three carefully chosen product gates each reveal two bits of information, and one input finishes the word. The control has $15K+23$ backbone variables.
-
-## First audit
-
-**Empirical.** In `held-k2-sat` the signed assignment $(39,45,51,-7)$ reduces all 576 clauses to the empty conjunction under UP. Assigning just the first three leaves 103 clauses. The first gate assignment uses clauses 176 and 177, $(-39,23)$ and $(-39,-20)$, to force $(23,-20)$. These say that the first two selected bits are $(1,0)$. Next, $(45)$ forces $(-44,29)$ by clauses 182 and 183. Thus the first three bits have parity one and the fourth bit is zero. Since the first two already have parity one, the third must be zero. The proof below checks that UP can make this inference.
+The Held Word control needs exactly four assigned IDs for UP to certify satisfaction at any integer depth $K\ge2$. The first word has seven independent bits. Three carefully chosen product gates each reveal two bits of information, and one input finishes the word. The control has $15K+23$ backbone variables.
 
 ## Scope
 
-**Verified premise.** Use C12 on the flipped SAT control of `words(g, 7, False, True)`, families.py lines 82–99, with native.py and simpleCAR `be608d0`, `-bmc -k K -cnf ./ model.aig`. Physical files require the signed-map and byte audit. The raw formula has $9+72(K+1)$ occurring IDs.
+Use the Held Word SAT control from C12. The raw formula has $9+72(K+1)$ occurring IDs.
 
 > [!definition] Control parameters
 > For this satisfiable CNF, $\beta_{\mathrm{weak\,UP}}$ minimizes the number of distinct native IDs assigned by a consistent partial assignment after which unit propagation deletes every clause as satisfied. Count all native IDs, including internal gates. The backbone counts variables whose values agree in every satisfying assignment.
@@ -21,7 +15,7 @@ See backdoors and backbones. A propagation fixed point with nonempty residual cl
 
 ## Which variables can vary?
 
-**Proved (unverified).** Use local gate numbers before signed substitution. At frame zero, reset units set IDs 9–17 to zero, giving started $s=0$, alarm $a=0$ and $z=0^7$. The seven current data inputs $x_0,\ldots,x_6$ occupy IDs 1–7 and enable $e$ occupies ID 8. For bit $j$, gates $18+3j,19+3j,20+3j$ compute
+Use local gate numbers before signed substitution. At frame zero, reset units set IDs 9–17 to zero, giving started $s=0$, alarm $a=0$ and $z=0^7$. The seven current data inputs $x_0,\ldots,x_6$ occupy IDs 1–7 and enable $e$ occupies ID 8. For bit $j$, gates $18+3j,19+3j,20+3j$ compute
 $$
 A_j=\neg s\land x_j,\qquad B_j=s\land z_j,\qquad C_j=\neg A_j\land\neg B_j.
 $$
@@ -37,7 +31,7 @@ Every signed AND $g=d\land f$ has clauses $(g\lor\neg d\lor\neg f),(\neg g\lor d
 
 ## Four assignments suffice
 
-**Proved (unverified).** In frame zero set $P$ true at steps 1, 3 and 5 of the natural fold, numbering the step combining the prefix with $u_j$ by $j$. Also set $x_6=0$. This is $(39,45,51,-7)$ for all $K$. These assignments are consistent with $X=(1,0,0,0,0,0,0)$.
+In frame zero set $P$ true at steps 1, 3 and 5 of the natural fold, numbering the step combining the prefix with $u_j$ by $j$. Also set $x_6=0$. This is $(39,45,51,-7)$ for all $K$. These assignments are consistent with $X=(1,0,0,0,0,0,0)$.
 
 - Each chosen product forces $p=1,q=0$ by the binary clauses and $R=0$ by its use in the last AND. Thus $u_0=1$ and $u_1=u_3=u_5=0$. The parities after steps 1 and 3 are one. The parities after steps 2 and 4 are also one, since the next selected product requires that prefix.
 - In each skipped step 2 and 4 we now have $p=1$ and $R=0$. Hence $Q=0$, the clause $(R\lor P\lor Q)$ forces $P=1$, and the binary clause $(\neg P\lor\neg q)$ forces $q=0$. This supplies $u_2=u_4=0$.
@@ -46,7 +40,7 @@ Every signed AND $g=d\land f$ has clauses $(g\lor\neg d\lor\neg f),(\neg g\lor d
 
 ## Three assignments cannot suffice
 
-**Proved (unverified).** Once UP has certified satisfaction, every $X_j$ must be assigned. In frame zero the reset reduces the defining clauses for $A_j$ to the two implications for $A_j=X_j$. No consistent assignment can satisfy both while leaving $X_j$ open. UP only forces literals common to every model extending the initial assignment. Consequently all these models must agree on $X$.
+Once UP has certified satisfaction, every $X_j$ must be assigned. In frame zero the reset reduces the defining clauses for $A_j$ to the two implications for $A_j=X_j$. No consistent assignment can satisfy both while leaving $X_j$ open. UP only forces literals common to every model extending the initial assignment. Consequently all these models must agree on $X$.
 
 Suppose at most three IDs were assigned. Take any satisfying extension and hold all later data inputs and $e_0$ fixed. Vary $X$ in $\mathbb F_2^7$. For each assigned ID we can preserve its value by retaining at most two linear equations on $X$ that hold at the chosen model.
 
@@ -58,7 +52,7 @@ The combined system is consistent and has rank at most six. Its solution space c
 
 ## Backbone count
 
-**Proved (unverified).** Count the nine reset IDs once. In each of $K+1$ frames count two constants, seven disabled selector products, three comparator gates, gate 78 and gate 79. Add the $K$ forced enables. All these IDs are distinct, since substitutions reuse earlier outputs in place of new latch IDs. This gives
+Count the nine reset IDs once. In each of $K+1$ frames count two constants, seven disabled selector products, three comparator gates, gate 78 and gate 79. Add the $K$ forced enables. All these IDs are distinct, since substitutions reuse earlier outputs in place of new latch IDs. This gives
 $$
 9+14(K+1)+K=15K+23.
 $$

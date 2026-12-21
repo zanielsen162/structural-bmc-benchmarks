@@ -15,11 +15,11 @@ How much community structure survives when products cross between hub groups? In
 
 ## Maximum weighted modularity
 
-For $T=K+1$, Modular satisfies $Q^*>1-11/(64T)$ and Expanding satisfies $Q^*\le1-4/(15T)$. The gap in these bounds is positive but shrinks with depth. C35 appears in the Expanding review.
+For $T=K+1$, Modular satisfies $Q^*>1-11/(64T)$ and Expanding satisfies $Q^*\le1-4/(15T)$. The gap in these bounds is positive but shrinks with depth.
 
 The measurement tool groups IDs by their first frame. Its score is for one partition. The Modular proof also separates rows within frames, so its witness can give a stronger lower bound.
 
-## Proofs and review status
+## Proofs and related bounds
 
 - [C33 · Modular Blocks](modular-proof.md)
 - [C34 · Expanding Blocks](expanding-proof.md)

@@ -4,21 +4,11 @@
 
 **Result for the raw main query.** Maximum weighted modularity satisfies $Q^*>1-11/(64(K+1))$.
 
-## Proof and review record
-
-**Historical submission. Read the final review and corrections below.**
-
 ## Proof
 
-### First audit · empirical · 2026-12-21
+### C33
 
-In `modular-k2` the first product uses $A_0=298$ and $B_0=299$. The one-based clause numbers 2486 and 2483 start their triples with $(298,-17,-1)$ and $(299,-298,-9)$. The first gate joining two rows starts at 1916 with $(1058,-487,-392)$. All three variables belong to different parts of the proposed partition. In frame one the ternaries at 2597 and 2594 are $(1171,274,-1064)$ and $(1170,-274,1064)$. They read $z_2,z_0$ via the previous $x_2,t$. Here both pins belong to the same earlier part.
-
-The partition record gives mass $7524$, crossing weight $120$ and $Q=60298847/63686898$ at this depth. Replaying the byte and map audit and summing weights directly over variable pairs in each clause reproduced the formulas below on both polarities at all four sampled depths.
-
-### C33 · proved (unverified) · Prover · 2026-12-21
-
-Use the specified raw export for every integer $K\ge2$. A physical file requires the corresponding byte and map audit. The constructor's proposed counts hold, and both polarities satisfy
+Use the specified raw export for every integer $K\ge2$. Both polarities satisfy
 $$
 T(1-Q^*)<\frac{11}{64}<0.21.
 $$
@@ -26,7 +16,7 @@ It suffices to exhibit one partition with this score. We count the cost of cross
 
 **Export.** Each row has $2N/8$ product gates and $N/8-1$ row reduction gates. Each pairing reduces the list length by one, including under odd carries. The final reduction costs seven more gates. Each XOR uses $p=u\land\neg v$, $q=\neg u\land v$, $r=\neg p\land\neg q$ and returns $\neg r$. The two folds use $22\cdot3$ gates. The validity update, bad predicate and enable add three. This gives $g=3N+68$. There are $N+16+11+1=N+28$ inputs. All pins have distinct nonconstant underlying IDs within each gate, so the builder's shortcuts never apply.
 
-The output and latch updates reach all gates. The preorder traversal in `native._derive` visits each gate once, in every frame including $K$. Its three clauses force the output to be the conjunction of its signed pins. The first frame adds the 13 reset units and IDs. Later latches reuse the previous $a',t,x_1,\ldots,x_{11}$, all positive. These 13 IDs occur on both sides of the cut. They are distinct, and none is passed onward unchanged to a third frame. All other IDs are fresh, including the two constants per frame. Their two units and the signed query unit give three extra clauses and literals per frame. Substituting $g$ into the per-frame increment $(N+28+g+2,3g+3,7g+3)$ proves the displayed counts and $h_i=13$. The same argument applies to the second-hub rewiring.
+The output and latch updates reach all gates. The preorder traversal in the [unroller](../../../src/bmcbench/core/unroll.py) visits each gate once, in every frame including $K$. Its three clauses force the output to be the conjunction of its signed pins. The first frame adds the 13 reset units and IDs. Later latches reuse the previous $a',t,x_1,\ldots,x_{11}$, all positive. These 13 IDs occur on both sides of the cut. They are distinct, and none is passed onward unchanged to a third frame. All other IDs are fresh, including the two constants per frame. Their two units and the signed query unit give three extra clauses and literals per frame. Substituting $g$ into the per-frame increment $(N+28+g+2,3g+3,7g+3)$ proves the displayed counts and $h_i=13$. The same argument applies to the second-hub rewiring.
 
 The endpoint requires $a_K=1$, hence even parity on $x$ in frame $K-1$. The stored word at $K$ is exactly that word, contradicting the main's odd test. In the control, all side inputs zero give $t=1$. Pairing this bit with $x_1=1$ and all other bits zero preserves validity. Enabling only at $K$ satisfies every query unit. All terminal gates extend by evaluation.
 
@@ -53,10 +43,3 @@ T(1-Q(\mathcal P))
 \end{aligned}
 $$
 Here $C_{\rm cut}=54K+12=3D/64+39/16$ and $8x=D-H$. The middle numerator is below $-52$. The last numerator is below $56{,}000$ since $T\ge3$. As $D\ge2508$, the two terms sum to a negative number. Maximizing over partitions can only decrease the deficit.
-
-
-## Verdict
-
-### C33 · Claude · Round 7 · 2026-12-21
-I checked the argument by hand against the supplied blocks.py, gates.py, the AIG class and the native schema. I ran nothing. Gate inventory is $8(3N/8-1)+7+66+3=3N+68$. No shortcut in and_ applies and nothing is hashed. With $a=N+28$ this gives $(n,m,\ell)=(13,13,13)+T(4N+98,9N+207,21N+479)$, which equals $(3379,7546,17578)$ at $K=2$. Both latches and the $13$ aliases come from the schema, so $h_i=13$. UNSAT follows because $a_K=1$ forces even $x$ at $K-1$, and that word is $z_K$. The control witness also checks, since $t=1$ and $x_1=1$ keep even parity. Each AND gives pair weights $4/3,4/3,1/3$, so $D=9N+204$. Per frame, four root-joining gates cut $12$. At each boundary, the two $(z_0,z_2)$ products cut $16/3$ and $22$ one-old-pin gates cut $110/3$, for a total of $42$. Then $C_{\rm cut}=54K+12$, which matches $120$ at $K=2$. Also $x=9N/8-13/6$, $H=664/3$ and $d=65/3$. The modularity expansion is exact, and it reproduces $0.159596$ at $K=2$. The correction term is negative because $D>1048$. Polarities differ only in one sign, so the VIG is identical. The weighted degree multisets also match, because each hub has $16K$ pin uses.
-Limitations. I did not replay the files, the hashes or the simpleCAR binary. For physical files this result applies only after their audits pass. Solver counts remain empirical. The bound is a lower bound on $Q^*$ only. It says nothing about C35 or the true optimum.

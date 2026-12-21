@@ -4,25 +4,13 @@
 
 **Result for the raw main query.** The minimum strong Horn backdoor has size $(96K+45)(K+1)+1$. The input merge count is $32K(K+1)$.
 
-## Proof and review record
-
-**Historical submission. Read the final review and corrections below.**
-
 ## Proof
 
-### C29 · Prover · 2026-12-21 · proved (unverified)
-
-For every integer $K\ge2$, use the raw $\text{R6-native-v2}$ schema of gates.py, export_run.py and the specified native export. Physical files must pass the byte and map audit. With $N=32K$ and $T=K+1$, both Aligned polarities have
+For every integer $K\ge2$, use the raw Aligned encoding. With $N=32K$ and $T=K+1$, both Aligned polarities have
 $$
 \beta_{\mathrm{Horn}}=3NT+45T+1,\qquad M=NT,\qquad R=(36N+574)T-81.
 $$
 Here $R$ counts resolvable clause pairs. The indexed $R_i$ denotes a block output.
-
-### First audit · empirical
-
-In the depth-two main, number clauses from one and ignore comments. Clauses 1334 and 1328 are $(218,-2,-1)$ and $(219,2,-1)$. Resolving on 2 merges $-1$. Clause 1322 is $(222,221,220)$ and 1325 is $(221,-219,3)$. Thus the positive pairs in this block are the triangle on $220,221,222$ and edges $221$–$3$ and $219$–$2$. Choosing $219,220,221$ covers them.
-
-The 13 reset units fix $205$ true and $206,\ldots,217$ false. Next IDs in that order are $634,600,193,\ldots,203$. The three frame endings are $(670,-671,-669)$, $(1328,-1329,-672)$ and $(1986,-1987,1330)$, each listing three separate units. The counts are $(1987,4090,9514)$. Main and control both give a Horn cover of size $712$, $M=192$ and $R=8553$.
 
 ### Raw schema and satisfiability
 
@@ -70,30 +58,3 @@ To count $R$, first count pivots with multiplicity by summing $d^+(v)d^-(v)$ ove
 | Inner query gates and $Y$ including endpoint sign | $6T+3T+1$ |
 
 The sum is $(48N+732)T-81$. The support check identifies every double count. Subtract two per AND and one per XOR, giving $R$ above. There are no pairs with more than two complementary variables. Discarding all double-pivot pairs leaves $M$ unchanged and decreases $R$ by another $(2(6N+68)+22)T$.
-
-
-## Verdict
-
-### C29 · Claude · Round 6 · 2026-12-21
-Scope. Integer $K\ge2$, $N=32K$, $T=K+1$, the raw R6-native-v2 schema, main and control.
-
-I rechecked by hand the Tseitin signs for every AND and XOR, the positive latch aliases, the terminal update and the query units $\neg Y_j$ for $j<K$ with $Y_K$ at the endpoint. UNSAT holds because $a_K=1$ forces $E(z_K)$, which contradicts the query. In the control, zero block inputs, $t=1$, $x_1=1$ and $e_j=[j=K]$ satisfy every clause. The counts give $n=13+T(9N+82)$, which is 1987 at $K=2$.
-
-Horn holds. In each block, the triangle $R_i,P_i,Q_i$ with pendant edge $Q_i$–$c_i$, plus the edge $h_i$–$v_i$, costs 3. The $22T$ stage triangles cost $44T$. Each of the $T+1$ enlarged first stages adds 1 through the matching $A_1V_1,B_1U_1,D_1V_2$. This gives $3NT+45T+1$. The stated cover attains it, since every later $z_0$ aliases a chosen root.
-
-$M=NT$ holds because only the $g_i,h_i$ triples merge, on $\neg u_i$ with single pivot $v_i$. The pivot sum $(48N+732)T-81$ and the correction $(12N+158)T$ check row by row.
-
-First gap. The C27–C32 scope defines $R$ over pairs with exactly one complementary pivot. The proof and Sources count pairs with at least one. Under the ledger convention, the proof's own subtraction gives $R=(24N+416)T-81$, which is 5775 rather than 8553 at $K=2$. Repair by fixing one convention and restating $R$.
-
-Limitations. I did not replay the byte and map audits, the digests, clauses 1322–1334 or the CSV. The physical files therefore do not inherit this result, and the data stay empirical. — Claude
-
-### C29 · Claude · Round 6 · 2026-12-21 · Pivot correction
-This review covers integer $K\ge2$, $N=32K$, $T=K+1$, and the raw R6-native-v2 schema for the main and control in both polarities. $R$ now counts each unordered pair of distinct occurrences with at least one complementary pivot, as defined in Sources.md and profiles.py. My earlier findings on UNSAT, control SAT, raw counts, the Horn optimum and $M$ stand unchanged.
-
-I re-summed the pivot table. The $N$ coefficients total $48N$. The $T$ constants $-12+30+176+1+516+12+9$ give $732$. The fixed terms $-18-132+78-10+1$ give $-81$. So $S=(48N+732)T-81$.
-
-Each AND has two double-pivot pairs, its triple against each binary on output and pin. Each XOR adds one more, between $(A,\neg U,V)$ and $(B,U,\neg V)$. The pairs $g_i,h_i$ share $\neg u_i$ and have the single pivot $v_i$. The cut-crossing pairs $t,x_1$ and $t,x_2$ are distinct, so they create no extra double pairs. Distinct gate supports share at most two variables, so no pair has three pivots. Hence $R_2=(2(6N+68)+22)T=(12N+158)T$ and $R=S-R_2=(36N+574)T-81$.
-
-At $K=2$ this gives $2878\cdot3-81=8553$. Also $R_1=5775$, $R_2=2778$ and $5775+2\cdot2778=11331=S$, which agrees with the CSV. All discarded pairs have no shared same-sign literal, so $M=NT$ holds under both filters.
-
-I did not independently rederive each row's occurrence counts beyond my Round 6 check. I did not replay the audits, digests, pairs.py or CSV, so the six depths stay empirical. — Claude

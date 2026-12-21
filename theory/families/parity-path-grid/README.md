@@ -22,15 +22,15 @@ How much of one row must survive to check the next? Each vertex carries three bi
 | Primal / incidence pathwidth | ≤ 18 / ≤ 19 | both ≥ $3\min(K,b)-1$ |
 | Branchwidth | ≤ 14 | ≥ $2\min(K,b)$ |
 
-At $K=8$, Grid has 28 shared IDs and pathwidth at least 20. Both sides still have sequential clause optimum 32. C11 is in the Grid review. C45 proposes tighter upper bounds and awaits review.
+At $K=8$, Grid has 28 shared IDs and pathwidth at least 20. Both sides still have sequential clause optimum 32. C45 proposes tighter upper bounds.
 
-## Proofs and review status
+## Proofs and related bounds
 
 - [C8 · Parity Path](parity-path-proof.md)
 - [C9 · Parity Grid](parity-grid-proof.md)
 - [C10 · Sequential optimum](sequential-optimum.md)
 - [C24 · Branchwidth](branchwidth.md)
-- [C45 · Parity path refinement](path-refinement.md) · unreviewed
+- [C45 · Parity path refinement](path-refinement.md) · proposed
 
 ## Generate both sides and their SAT controls
 

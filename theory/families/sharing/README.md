@@ -15,9 +15,9 @@ Can reusing one input change the cost of reducing the formula to 2-CNF? Take $n=
 
 ## Degree and strong 2-CNF backdoors
 
-Maximum occurrence degree is $64K$ versus 11. With $T=K+1$, the minimum strong 2-CNF backdoor is at most $(22K+23)T+1$ on Shared and exactly $(32K+23)T+1$ on Distributed. At $K=3$, the higher-degree side needs at most 357 variables, versus 477 on the other side. See C31 in the Distributed review.
+Maximum occurrence degree is $64K$ versus 11. With $T=K+1$, the minimum strong 2-CNF backdoor is at most $(22K+23)T+1$ on Shared and exactly $(32K+23)T+1$ on Distributed. At $K=3$, the higher-degree side needs at most 357 variables, versus 477 on the other side.
 
-## Proofs and review status
+## Proofs and related bounds
 
 - [C27 · Shared Gates](shared-proof.md)
 - [C28 · Distributed Gates](distributed-proof.md)

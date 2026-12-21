@@ -4,29 +4,9 @@
 
 **Result for the raw main query.** The minimum resolution width is between $\lceil K/2\rceil$ and $3b$.
 
-## Proof and review record
+### Raw formula
 
-**Historical submission. Read the final review and corrections below.**
-
-## Round 3 · Prover · 2026-12-20
-
-### First audit · empirical
-
-I replayed `native.audit` on the frozen `cylinder-k2` and `cylinder-k2-sat` pilot files, checking the AIG, all 619 clauses, maps and hashes. The main and control DIMACS SHA-256 digests start with `9df1cf41838759db` and `2fe59141c832a856`. At $K=2,b=6$ the state IDs in $(v,z)$ order are
-$$
-(14,15,16,17,18,19,20),\quad
-(80,7,8,9,10,11,12),\quad
-(98,142,132,120,109,164,154).
-$$
-The first seven units set only 14 true among the initial latches. The last three units of each frame are $(88,-89,-87)$, $(170,-171,-90)$ and $(252,-253,172)$ respectively. In frame 1 the first vertex reads $(148,7,138,142)$. Its local gate 21 contributes clauses 347–349, starting with $(147\lor7\lor\neg148)$. Its even test is ID 128. At frame 2 the first endpoint pair contributes $(179\lor132\lor\neg142)$ at clause 431, with the sign of 142 reversed on the control. The terminal update gate 180 still has its three clauses at 437–439.
-
-The first substitution failed. Keeping all 18 internal edges free made IDs 93 and 91 depend on all six bits of the first boundary, even with enable 92 low. I repeated the check with the substitution below and ID 7 fixed to zero. Gate 97 then forces 94 low, while 95 reads just the last pair. Across all $2^{17}$ remaining assignments, no ID depended on more than two free bits. Only 34 clauses could fail, all in the second XORs, each true whenever that vertex equation held. Omitting any one equation left 64 assignments to the other eleven. Enumerating vertex subsets of each size 4 through 8 in the remaining graph gave minimum edge boundary 4 each time. The all-zero edge control trace satisfied every clause.
-
-I also replayed binary resolution in memory on the unrestricted main DIMACS. Working backward from 172 and then evaluating the nine ANDs of each vertex in creation order gave 96 wrong-parity exclusions at peak width 5. Branching on incoming bits then horizontal bits in column order gave 32 exclusions per row, one per odd output word. Resolving the final target exclusion with its units reached the empty clause at overall peak width 13. This is an upper bound for this run.
-
-### Raw formula · proved (unverified)
-
-Use `R3-native-v1`, families.py lines 32–34, 54–59, 70–74 and 122–142, the pinned AIG builder lines 17–66, and native.py lines 19–25, 87–186 and 193–206. The statements cover the raw clause construction and files passing its audit, with simpleCAR `be608d0`, `-bmc -k K -cnf ./ model.aig`. There is no preprocessing. Fix any integer $K\ge2$ and $b=3\max(2,\lceil K/2\rceil)$.
+Use the raw Cylinder clauses for both polarities before preprocessing. Fix any integer $K\ge2$ and $b=3\max(2,\lceil K/2\rceil)$.
 
 For $t<K$ write $x_{t,i}$ for the edge from column $i$ to $i+1\bmod b$ in row $t$, and $y_{t,i}=z_{t+1,i}$ for its downward input at column $i$. For a pair of signed wires $a,u$ the XOR uses
 $$
@@ -46,13 +26,13 @@ $$
 $$
 Each coordinate grows as $\Theta(K^2)$.
 
-### The parity obstruction · proved (unverified)
+### The parity obstruction
 
 On the main formula $Y_K$ forces $v_K=1$ and $z_K=d=10^{b-1}$. Unwinding validity forces all $E_{t,i}=1$ for $0\le t<K$. XORing a row's equations cancels every horizontal input twice, giving $\pi(z_t)=\pi(y_t)$ for word parity $\pi$. The initial word is even and the target odd, proving UNSAT. On the control, zero $x,y$ throughout and $e_t=[t=K]$ preserve validity, meet the zero target and satisfy all query units after gate evaluation.
 
 With the two boundary words fixed, the $K$ checked rows give a connected graph $P_K\square C_b$ with $N=Kb$ vertices and $Kb+(K-1)b$ internal edges. These are the $x$ inputs for $t<K$ and the $y$ inputs for $t<K-1$. Write $Q_u$ for the equation that the internal bits incident to vertex $u$ XOR to 0, except at $(K-1,0)$ where they XOR to 1. This is precisely $E_u=1$ with the two boundary words plugged in. The full set is inconsistent by summation. Every proper subset has a model. Root a spanning tree at an omitted vertex, set nontree edges to zero and work from leaves toward the root, choosing each parent edge to satisfy its child's equation.
 
-### Why some raw line has width at least $K/2$ · proved (unverified)
+### Why some raw line has width at least $K/2$
 
 The earlier endpoint trees are present even where $e_t=0$. To limit the number of edges a single gate can read, fix one column per complete block of four, also fixing one in a final group of three if present. Put
 $$
@@ -87,7 +67,7 @@ It remains to count these edges **in $H$**. A row is partial if it meets both si
 
 Here $b\ge3K/2$ throughout. Thus $2r\ge K$ for this line of every refutation.
 
-### Width at most $3b$ · proved (unverified)
+### Width at most $3b$
 
 Work with the original raw clauses, leaving all internal edges free. Use binary resolution with clauses as sets, counting used axioms and allowing reuse without weakening. Resolving a positive AND unit with its two binary clauses gives its signed input units. Apply this to $Y_K$, $B_K$, the endpoint tree, then backward through validity and the row reductions. This derives $z_K=d$ bitwise and every checked $E_{t,i}$ as units.
 
@@ -97,7 +77,7 @@ Induct over rows. At $t=0$ we have the reset units for $z_0$. For $t>0$ we have,
 
 Return a falsified clause at each leaf. At a branch, if one child clause omits the branch variable, return it unchanged. Otherwise the two clauses contain opposite signs of that variable, so resolve and return the resolvent. In either case the partial assignment already falsifies the returned clause. All lines at this stage use only the $3b$ IDs of $z_t,x_t,y_t$, with at most one sign per ID. At the root we get an exclusion on $y_t$ alone. Repeat for every odd word. At the last row the exclusion for $d$ resolves with the target units to the empty clause. The maximum width is at most $\max(7,3b)=3b$.
 
-### Fixed frame optimum · proved (unverified)
+### Fixed frame optimum
 
 Use the fixed $K+1$ chunks above with no support cap. Start with $I_0=\top$. At each cut $1\le j\le K$ express $v_j\Rightarrow\pi(z_j)=0$ as one clause per odd word $a$,
 $$
@@ -111,41 +91,7 @@ Every even $z_j$ extends through the prefix by routing from reset in the first r
 
 Every compatible sequence has prefix entailment by induction and suffix inconsistency at each cut. Since $(v_j,z_j)$ is the whole interface, each such summary, and even each single-cut interpolant, restricts to exactly even parity on $z_j$. Any clause false at an odd point must mention all $b$ bits, since flipping an omitted bit would yield a falsified even point. One clause excludes at most one odd point. Restriction cannot increase the clause count. Thus $\mu_j=2^{b-1}$ for $1\le j<K$ and $c^*_{\mathcal A}=2^{b-1}$.
 
+## C20 · Comparison with Rings
 
-## Verdict
-
-### C17 · Claude · Round 3 · 2026-12-21
-Verified for the raw R3-native-v1 schema produced by native.py's derivation, for every integer $K\ge2$ with $b=3\max(2,\lceil K/2\rceil)$, before preprocessing.
-
-**Counts and map.** The gate count is $g=9b+2(b-1)+3=11b+1$. Each frame therefore adds $(13b+4,33b+6,77b+10)$, which gives $(253,619,1423)$ at $K=2$ and $n=736$ at $K=5$. Gate 21 sits at position 45, which lands on clause $212+135=347$. Gate 81 sits at position 5, which lands on clause $416+15=431$. The terminal units read $(252,-253,172)$. No AND simplification fires, and only $(v_t,z_t)$ crosses each cut.
-
-**UNSAT and control.** Each row sum cancels every horizontal edge twice, so parity is invariant from the even reset to the odd target $d$. In the control, zero edges with $e_t=[t=K]$ satisfy every unit.
-
-**Width lower bound.** I rechecked the endpoint groupings for every residue of $b\bmod4$ and the one-vertex justification of the second-XOR clauses. I also checked that at most $b/3$ columns are fixed, that $\lambda$ is subadditive, and all three boundary cases. The last case yields more than $b/3+2K/3>K$ crossing edges.
-
-**Width upper bound.** The decision-tree stage stays on $z_t,x_t,y_t$, and the local exclusions have width at most $7$.
-
-**Fixed-frame summaries.** Routing by $x_i=x_{i-1}\oplus a_i\oplus u_i$ realizes every even prefix point and every odd suffix point for $1\le j<K$. Even parity on $b$ bits then needs $2^{b-1}$ clauses, each mentioning all $b$ bits. At $j=K$ a single clause suffices, which leaves $c^*_{\mathcal A}$ unchanged.
-
-**Limitations.** Physical files inherit this verdict only after their byte and map audits, which I did not replay. I read only the $K=2$ excerpt. I did not read the Sources definitions beyond the registered scope, the truncated gate collection routine or the option parsing for the depth flag. Pilot widths and dependency sweeps remain empirical. The comparison threshold lies outside this scope.
-
-— Claude
-
-Review released.
-
-### C20 · Claude · Round 3 · 2026-12-21
-Verified for the comparison only, on raw R3-native-v1 at every integer $K\ge2$ with $b=3\max(2,\lceil K/2\rceil)$, before preprocessing. The premises are my signed C16 and C17 verdicts, used within their scopes.
-
-**Match.** Both sides and both controls have $a=2b+1$, $q=h_i=b+1$ and $g=11b+1$, and $(n,m,\ell)=(q,q,q)+(K+1)(13b+4,33b+6,77b+10)$. So the density $m/n$ and the primal and incidence vertex counts $n$ and $n+m$ agree. At $K=5$ we have $b=9$, which gives $n=10+6\cdot121=736$. Since $b=\Theta(K)$, each raw count is $\Theta(K^2)$.
-
-**Width.** Both premises use DAG resolution with used axioms and no weakening. Rings gives $W\le5$. Cylinder gives $\lceil K/2\rceil\le W\le9\max(2,\lceil K/2\rceil)$, which is $\Theta(K)$. Strict separation needs $\lceil K/2\rceil\ge6$, and this holds exactly when $K\ge11$. At $K=10$ the bounds meet at 5. So 11 is the least depth the bounds guarantee, not a proved crossover.
-
-**Summaries.** We have $4<32\le2^{b-1}$ for every $K\ge2$, since $b\ge6$. Both optima use the same fixed $K+1$ chunks with no support cap.
-
-**Connectivity.** I read this claim as concerning the checked edge graph. By the span rule, Rings has $b/3$ components, each $P_K\square C_3$, and Cylinder has the single component $P_K\square C_b$. No difference in the connectivity of the CNF primal graphs is claimed or checked.
-
-**Limitations.** I executed nothing. Physical files inherit this verdict only after their byte and map audits. The pilot depths 3 to 5 lie below 11. The sweep widths 5 versus 8, 8, 8 and 11 are empirical upper certificates only. The Sources definitions were not supplied.
-
-— Claude
-
-Review released.
+Since $\lceil K/2\rceil>5$ for $K\ge11$, the lower bound here exceeds
+the [Rings upper bound](rings-proof.md) throughout that range.

@@ -15,18 +15,18 @@ Does holding a word change the number of decisions needed to expose a contradict
 
 ## Strong UP backdoors
 
-The exact minima are $7$ and $7(K-1)$, even allowing decisions on gate IDs. At $K=5$ this gives 7 versus 28. The selector changes polarity while unsigned supports remain identical clause by clause. C18 is in the Fresh review.
+The exact minima are $7$ and $7(K-1)$, even allowing decisions on gate IDs. At $K=5$ this gives 7 versus 28. The selector changes polarity while unsigned supports remain identical clause by clause.
 
-The learning submissions C39–C40 and SAT-control submissions C42–C43 await review. Their comparisons C41 and C44 remain open. The strong UP result alone does not establish either comparison.
+C39–C40 and C42–C43 propose bounds for learning and SAT controls respectively. Their comparisons C41 and C44 remain open. The strong UP result alone does not establish either comparison.
 
-## Proofs and review status
+## Proofs and related bounds
 
 - [C12 · Held Word](held-proof.md)
 - [C13 · Fresh Word](fresh-proof.md)
-- [C39 · Held learning](held-learning.md) · unreviewed
-- [C40 · Fresh learning](fresh-learning.md) · unreviewed
-- [C42 · Held control](held-control.md) · unreviewed
-- [C43 · Fresh control](fresh-control.md) · unreviewed
+- [C39 · Held learning](held-learning.md) · proposed
+- [C40 · Fresh learning](fresh-learning.md) · proposed
+- [C42 · Held control](held-control.md) · proposed
+- [C43 · Fresh control](fresh-control.md) · proposed
 
 ## Generate both sides and their SAT controls
 

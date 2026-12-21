@@ -1,25 +1,19 @@
 # C45 · Parity path refinement
 
-**Unreviewed submission.**
+**Proposed bound.** This claim remains open.
 
-Round 5 · C45 · Prover · 2026-12-21
+The order of a decomposition can differ from the order in which a circuit evaluates its gates. By visiting the validity update **before** the horizontal comparisons, we can carry just six variables through the row. Also, a new elimination order for the core lowers the treewidth certificate.
 
-**Proved (unverified).** The order of a decomposition can differ from the order in which a circuit evaluates its gates. By visiting the validity update **before** the horizontal comparisons, we can carry just six variables through the row. Also, a new elimination order for the core lowers the treewidth certificate.
-
-| Whole raw graph | Previous upper bounds from C8 and C24 | C45 upper bounds |
+| Whole raw graph | Upper bounds from C8 and C24 | C45 upper bounds |
 | --- | --- | --- |
 | Primal $P$ | Treewidth 13, pathwidth 18, branchwidth 14 | Treewidth 11, pathwidth 14, branchwidth 12 |
 | Clause-occurrence incidence $H$ | Treewidth 13, pathwidth 19, branchwidth 14 | Treewidth 11, pathwidth 15, branchwidth 12 |
 
-## First audit
-
-**Empirical.** I replayed the archived $b=3,K=2$ main. Frame clause counts were $349,339,339$. After ten resets, clauses 11–13 on local IDs $23,14,11$ encode the first query gate. Clauses 14–16 on $22,13,10$ encode the done update. Both new decompositions cover all 1,027 clauses, including the terminal frame. The replay reproduces the same widths on the control.
-
 ## Export and boundaries
 
-**Verified premises.** Fix integers $b\ge3$ and $K\ge2$, both polarities of C8 under `R2-native-v1`, $p=3$, with the second shifted check. Use models.py and the native exporter, simpleCAR `be608d0` with `-bmc -k K -cnf ./ model.aig`. A physical file requires the byte and map audit. This refinement concerns the raw formula.
+Fix integers $b\ge3$ and $K\ge2$, both polarities of C8 under the raw encoding, $p=3$, with the second shifted check. This refinement concerns the raw formula.
 
-**Proved (unverified)** through the comparison below. Use the C8 gate table with the normalized IDs at $b=3$. The head and two pins of each AND form a triangle covering its ternary and both binaries. Signs do not affect these supports. For the core, replace $7,8,9$ by the final triple $x_{b-1}$, and 95 by the final prefix $H_{b-1}$. The other labels $10$–$32$ shift by $3(b-3)$, and $96$–$133$ by $35(b-3)$. The two interfaces are
+Use the C8 gate table with the normalized IDs at $b=3$. The head and two pins of each AND form a triangle covering its ternary and both binaries. Signs do not affect these supports. For the core, replace $7,8,9$ by the final triple $x_{b-1}$, and 95 by the final prefix $H_{b-1}$. The other labels $10$–$32$ shift by $3(b-3)$, and $96$–$133$ by $35(b-3)$. The two interfaces are
 $$
 A=\{13,15,16,17,18,19,20,21\},\qquad
 Z=\{22,26,29,32,114,7,8,9\}.
@@ -72,6 +66,6 @@ Only six more IDs can persist through these blocks. The exit needs $22,26,29,32,
 
 ## Transfers and thresholds
 
-Use the verified C24 and C24b transfers. For $H$, each clause occurrence needs only a leaf with its support in the tree decomposition or a copy of a covering bag with one extra vertex in the path decomposition. The respective bounds are 11 and 15. Both graphs contain a cycle from an AND, so branchwidth is at least two and C24 gives the upper bound $11+1=12$.
+Use the C24 and C24b transfers. For $H$, each clause occurrence needs only a leaf with its support in the tree decomposition or a copy of a covering bag with one extra vertex in the path decomposition. The respective bounds are 11 and 15. Both graphs contain a cycle from an AND, so branchwidth is at least two and C24 gives the upper bound $11+1=12$.
 
 On the schedule $b=\max(3,K-1)$, C24b gives Grid lower bounds $3\min(K,b)-1$ on treewidth and pathwidth and $2\min(K,b)$ on branchwidth. Thus both treewidth gaps are strict from depth 6, both pathwidth gaps from 7 and both branchwidth gaps from 8.

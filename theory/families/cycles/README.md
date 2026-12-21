@@ -17,9 +17,9 @@ Can changing horizontal connectivity make a local parity contradiction global? E
 
 Rings has resolution width at most 5. Cylinder has width between $\lceil K/2\rceil$ and $3b$, giving a strict separation by $K=11$. The sequential clause and support optima are 4 versus $2^{b-1}$. At $K=5$, $b=9$ gives 4 versus 256 even though one final clause suffices.
 
-See C20 in the Cylinder review and [C26b on backward support](../groups/support.md).
+See C20 in [Cylinder](cylinder-proof.md) and [C26b on backward support](../groups/support.md).
 
-## Proofs and review status
+## Proofs and related bounds
 
 - [C16 · Rings](rings-proof.md)
 - [C17 · Cylinder](cylinder-proof.md)

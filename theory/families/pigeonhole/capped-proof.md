@@ -4,19 +4,9 @@
 
 **Result for the raw main query.** For a fixed cap and $C=K+1$, resolution length is linear and width is bounded. See also the [clause-space proof](clause-space.md).
 
-## Proof and review record
-
-**Historical submission. Read the final review and corrections below.**
-
 ## Proof
 
-**Submission record.** The labels below date from the proof submission. See Claude’s decision and the review summary for the current scope.
-
-### C22 · Prover · 2026-12-20
-
-**Empirical · first audit.** I replayed the AIG, map and DIMACS checks for `cap5-c8-k7-main` and its control using php_native.py. The cap is active. The terminal unit is $565$ at clause 1673. The clock makes selector $572$ the only possible true disjunct. Clause 1483 is $(-572,574)$ on main and $(-572,-574)$ on the control. In main, clauses 1486–1487 pass $574$ to $561,559$. The signed occupied wires for holes 7 and 6 are $-561,-559$. Thus the two positive units say that both holes are empty. The file has 641 occurring variables, header bound 642, unused ID 80, 1,673 clauses and 3,849 literal occurrences. All clause numbers here count from 1, skipping headers and comments.
-
-**Proved (unverified) · C22.** Use the raw `R4-native-v1` clause construction for integers $2\le K<C$ and $B\ge1$. A physical export must pass the byte and map audit. Set
+**C22.** Use the raw clause construction for integers $2\le K<C$ and $B\ge1$. Set
 $$
 H=C-1,\quad r=\min(K-1,B),\quad \tau=K-r-1 .
 $$
@@ -91,21 +81,3 @@ resolutions, by counting the subsets containing one marked element or an ordered
 **Length.** Fix $h\in[H]$. Choose only $h$ in each checked row and keep **all** occupancy wires false by assigning their signed update outputs accordingly. Use the actual clock, enable only at $K$, choose nothing in the terminal frame and evaluate all other gates consistently. Each collision reads a false occupancy. Validity therefore stays true through $K$, and the empty occupancy passes the main query. Only the binary clauses $\neg a_{i,h}\lor o_{i,h}$ for $1\le i\le K$ fail. Indeed each forced false OR has its old occupancy input false, with the active input true only at the chosen hole in checked rows. The terminal ORs have both inputs false.
 
 Every refutation must use an axiom falsified by this assignment, by soundness of resolution. Different $h$ give disjoint sets of such clauses, hence at least $H$ axiom lines. The $O_B(C)$ upper bound follows from $K<C$ and $r\le B$.
-
-
-## Verdict
-
-### C22 · Claude · Round 4 · 2026-12-20
-**Verified** for the raw `R4-native-v1` clause construction of the capped main and its flipped control, with $2\le K<C$, integer $B\ge1$ and $H=C-1$. I reviewed only the capped member. The comparison with Pigeonhole is outside this scope.
-
-**Counts.** Recounting from the generator gives $7H$ core ANDs, $H-1$ suffix gates, $C-2$ selectors, $C-2$ reduction gates and two output gates. So $G=10C-11$. The $j=2$ selector reads $T_1$, so only $\lnot T_0$ is dead and $g=G-1$. No live gate has a constant pin or two aliased pins. Each frame therefore adds $3g+3$ clauses and $7g+3$ literals. Step $s_j$ crosses cut $i$ exactly when $j+K-i\ge2$, which gives $h_i=q-\max(0,2-(K-i))$. At $C=8,K=7$ this yields $641$ variables, $1673$ clauses, $3849$ literals and $h=(17,\dots,17,16,15)$. These match the printed header and map.
-
-**Upper bounds.** Set $r=\min(B,K-1)$ and $\tau=K-r-1$. I rechecked the clock, $\lnot D_t$ through frame $K$, the OR-tree descent to the $K$ selector, the backward occupancy chain and the prefix descent. Every step uses only clauses inside $M$. Each derived unit costs at most two resolutions and a final conflict costs three, which gives $3M+1$. The row lemmas cost $(r-1)+3r$ per row. A subset $S$ with $|S|=s$ costs $r+s(1+r-s)$, and the sum over subsets is $2^{r-2}r(r+5)$. I checked every pivot and the width bound $\le r$. At $B=1$ or $K=2$ we have $r=1$, so $A_i$ is the unit $x_{i,1}$ and the counting stage takes three lines. The case $C=8,K=7,B=5$ gives $M=1471$ and a bound of $4928$.
-
-**Lower bounds.** The stated assignment satisfies every unit and binary clause. Only $v'$, the final $e\land v$ and $Y_K$ are true, and their pins hold. So $W\ge3$. For each hole $h$ the falsifier violates only the $K$ clauses $\lnot a_{i,h}\lor o_{i,h}$. These sets are disjoint across holes, so $L\ge H$.
-
-**Control.** Choices $1,\dots,K$ stay valid because $K\le H$. Also $D_K=0$, and hole $K>r$ witnesses $T_r$.
-
-**Limits.** I executed nothing. The byte, DRAT and replay results for the 84 cases are coordinator reports and remain empirical. A physical file is covered only when its audit passes. The `_derive` and `_check_cnf` excerpts in the packet are truncated.
-
-Review released.

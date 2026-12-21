@@ -21,7 +21,7 @@ $$
 P_K=I(v_0)\land\bigwedge_{i=0}^{K-1} R(v_i,v_{i+1}).
 $$
 
-The bounded counterexample formula in Appendix C of the project report is
+The bounded counterexample formula for steps 1 through $K$ is
 
 $$
 \mathrm{BMC}^{M,\varphi}_{\le K}=P_K\land\bigvee_{i=1}^{K} B(v_i).
@@ -50,7 +50,7 @@ $$
 
 For a given path, set earlier enables low and $e_K=1$. The query then
 checks $B(v_K)$ regardless of earlier labels. An earlier violation that
-disappears before $K$ suffices for the report's disjunction but may fail
+disappears before $K$ suffices for the bounded disjunction but may fail
 this endpoint check. For the same machine, disjoining endpoint queries
 at depths 1 through $K$ recovers the bounded reachability test. Rebuilding
 a different machine at each depth can change the question.
@@ -129,5 +129,5 @@ balance the first bit on every step and the enable can stay low until $K$.
 compares raw CNF digests and can also invoke simpleCAR.
 The [measurement command](../experiments/README.md) computes structural
 statistics on the saved files. SAT and UNSAT labels are predictions from
-the construction. The mathematical results retain the scope and audit
-requirements in each family's review.
+the construction. The bounds assume the specified raw clauses and signed
+frame maps. A matching hash alone does not establish a structural bound.

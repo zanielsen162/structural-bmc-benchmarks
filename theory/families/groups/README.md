@@ -17,9 +17,9 @@ How many clauses express one step of memory? Both machines store $8K$ input bits
 
 Both $c^*$ and $s^*$ equal $128K$ on Balanced and $2^{K+6}+64(K-1)$ on Concentrated. At $K=3$ this is 384 versus 640. The last summary alone accounts for this cost. Every earlier summary can be true.
 
-The [worked example](worked-example.md) proves the odd-assignment count. C19 appears in the Concentrated review. Compare [Cycles](../cycles/README.md), where the expensive step is the dependency on the previous summary.
+The [worked example](worked-example.md) proves the odd-assignment count. Compare [Cycles](../cycles/README.md), where the expensive step is the dependency on the previous summary.
 
-## Proofs and review status
+## Proofs and related bounds
 
 - [C14 · Balanced Groups](balanced-proof.md)
 - [C15 · Concentrated Groups](concentrated-proof.md)

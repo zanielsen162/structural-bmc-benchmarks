@@ -1,31 +1,19 @@
 # C40 · Fresh learning
 
-**Unreviewed submission.**
+**Proposed bound.** This claim remains open.
 
-Round 9 · C40 · Prover · 2026-12-21
-
-**Proved (unverified).** Every successful search in the model below must make a decision inside each of $K-1$ separate comparisons, even with restarts. Learning can transfer information between frames through the alarm. The proof checks whether a conflict can draw on a comparison that has never received a decision.
-
-## First audit
-
-**Empirical.** In the frozen pilot at $K=2$, comparator gates 75, 76 and 77 of frame 1 map to $P=87$, $Q=86$ and $E=85$. Clauses 205–207, numbered from one, are
-$$
-(85\lor86\lor87),\qquad(\neg85\lor\neg86),\qquad(\neg85\lor\neg87).
-$$
-Setting $E$ false leaves a binary clause on the products. Setting $E$ true forces both products false. Then clause 208, $(86\lor88\lor\neg89)$, becomes binary and clauses 209–210 are satisfied. The two fold outputs remain unset. The same test works for product 87. In the terminal frame, clauses 448–449 read the old word bit with ID 113. The true start flag 152 and false old-word selector 189 satisfy both.
-
-**Empirical.** I ran the byte and map audit on the eight Fresh mains at $K=2,3,5,8,9,12,16,21$. At each of the 68 choices of $1\le t<K$, the interior below agreed with omitted_block. Removing its 173 touching clauses left a satisfiable CNF in pycosat. On just those 173 clauses, set the start flags high and old-word selectors low at $t,t+1$. With $E$ false, UP left 105 binary and 38 ternary clauses. With $E$ true, it left 102 binary and 36 ternary clauses.
+Every successful search in the model below must make a decision inside each of $K-1$ separate comparisons, even with restarts. Learning can transfer information between frames through the alarm. The proof checks whether a conflict can draw on a comparison that has never received a decision.
 
 ## Model and statement
 
-**From later work.** [Zulkoski et al., arXiv:1706.08611v1, p. 4, Definitions 1–2](https://arxiv.org/pdf/1706.08611#page=4) distinguish learning-sensitive backdoors without and with restarts. Fix the following policy for this submission.
+[Zulkoski et al., arXiv:1706.08611v1, p. 4, Definitions 1–2](https://arxiv.org/pdf/1706.08611#page=4) distinguish learning-sensitive backdoors without and with restarts. Fix the following policy for this bound.
 
 > [!definition] Decision sets for an UNSAT formula
 > Use exhaustive UP to a conflict or fixed point. At a conflict-free fixed point decide a free variable at a fresh level. At a nonroot conflict, resolve the conflict clause with the reason of its latest assigned current-level variable until exactly one current-level literal remains. Keep the resulting first-UIP clause, backjump to the highest level of its other literals (zero if absent), and assert the remaining literal. Keep level-zero literals and all learned clauses. Use no preprocessing, minimization, inprocessing or other inference. A root conflict ends the refutation. Minimize the size of a set of occurring IDs containing every decision of some finite refuting run. Write $\mathrm{LS}$ for this minimum without restarts and $\mathrm{LSR}$ when a return to level zero after propagation or conflict handling with the database retained is optional. Propagation and reason choices may break ties arbitrarily.
 
-**Verified premise.** Use C13 including the restriction addendum on the raw Fresh main $F_K$ at every integer $K\ge2$. The machine and signed map are unchanged. Use simpleCAR revision `be608d0` with `-bmc -k K -cnf ./ model.aig`, conditional on the physical byte and map audit.
+Use C13 with the restriction lemma on the raw Fresh main $F_K$ at every integer $K\ge2$. The machine and signed map are unchanged.
 
-**C40 · proved (unverified).**
+**C40.**
 $$
 K-1\ \le\ \mathrm{LSR}(F_K)\ \le\ \mathrm{LS}(F_K)\ \le\ 7(K-1).
 $$
@@ -63,7 +51,7 @@ First consider the initial root sweep, before any decision. As long as exterior 
 1. For $A=s_t\land x$ the clauses either have two unset interior variables or are $(\neg A\lor s_t)$, which is satisfied or binary. For $\neg u=\neg A\land\neg B$, with $B$ the old-word product, the only clause containing just one interior variable is $(u\lor\neg B)$. It too is satisfied or binary.
 2. At $t+1$ the only clauses mentioning the old bit $z=u$ are $(B'\lor s_{t+1}\lor\neg z)$ and $(\neg B'\lor z)$. They are satisfied or have at least two unset variables. This checks the signed latch boundary.
 3. Every fold clause has at least two unset variables. Each defining clause of $P,Q$ is satisfied or still has at least two unset variables even if a product is false, since both fold outputs are unset.
-4. The three clauses of $E$ are as in the audit. With $E$ unset or false, both products are unset. With $E$ true, only the two binaries can propagate, each forcing a product false. Neither can conflict. Backtracking cannot retain a propagated product while losing its earlier reason assignment $E=1$.
+4. The three clauses for $E=\neg P\land\neg Q$ are $(E\lor P\lor Q)$, $(\neg E\lor\neg P)$ and $(\neg E\lor\neg Q)$. With $E$ unset or false, both products are unset. With $E$ true, only the two binaries can propagate, each forcing a product false. Neither can conflict. Backtracking cannot retain a propagated product while losing its earlier reason assignment $E=1$.
 
 This exhausts the removed clauses. It validates the root sweep by induction on individual propagations. After that sweep, arbitrary exterior decisions may disagree with the displayed model, but the two start flags and the disabled products remain fixed. The same four checks therefore continue to hold.
 

@@ -1,29 +1,19 @@
 # C43 · Fresh control
 
-**Unreviewed submission.**
+**Proposed bound.** This claim remains open.
 
-Round 10 · C43 · Prover · 2026-12-21
-
-**Proved (unverified).** The minimum weak UP backdoor of the raw Fresh Word control is $4K$. The backbone has $15K+73$ variables. The terminal word costs four more choices even though its update cannot feed the query.
-
-## First audit
-
-**Empirical.** At $K=2$, set the signed literals $(151,145,139,-125)$ in frame 1 and $(223,217,211,-197)$ in frame 2. In the archived control, gate 151 has clauses 364–366
-$$
-(151\lor\neg101\lor113),\qquad(\neg151\lor101),\qquad(\neg151\lor\neg113).
-$$
-Thus setting 151 true forces $101$ and $\neg113$. Those are $\neg u_1$ and $u_0$. UP from all eight choices satisfies the entire 576-clause file. Removing any one leaves at least 33 clauses. This tests one witness. The lower bound below ranges over all possible witnesses.
+The minimum weak UP backdoor of the raw Fresh Word control is $4K$. The backbone has $15K+73$ variables. The terminal word costs four more choices even though its update cannot feed the query.
 
 ## Scope
 
-**Verified premise.** Use the C13 SAT control for each integer $K\ge2$. The machine is `words(g,7,True,True)` in families.py. Use simpleCAR `be608d0`, `-bmc -k K -cnf ./ model.aig`, with the signed native map. Physical CNFs require the byte and map audit. All $9+72(K+1)$ occurring IDs are eligible, including gates.
+Use the C13 SAT control for each integer $K\ge2$. Use the signed native map. All $9+72(K+1)$ occurring IDs are eligible, including gates.
 
 > [!definition] Weak UP and backbone
 > Let $\beta_{\mathrm{weak,UP}}$ minimize $\lvert B\rvert$ over sets of IDs admitting an assignment under which restriction and exhaustive unit propagation leave zero clauses without conflict. The backbone consists of IDs having the same value in every satisfying assignment.
 
 Use the project conventions before any preprocessing. The control changes the alarm update and keeps the same enabled query.
 
-## Proof · proved (unverified)
+## Proof
 
 ### Independent words
 

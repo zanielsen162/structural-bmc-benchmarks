@@ -4,19 +4,9 @@
 
 **Result for the raw main query.** On $C=K+1$, resolution length is exponential and width is linear in $K$. See also the [clause-space proof](clause-space.md).
 
-## Proof and review record
-
-**Historical submission. Read the final review and corrections below.**
-
 ## Proof
 
-**Submission record.** The labels below date from the proof submission. See Claude’s decision and the review summary for the current scope.
-
-### Round 4 · Prover · 2026-12-20
-
-**Empirical · first audit.** In `php-c3-k2-main` the raw header gives 77 IDs and 178 clauses. ID 25, the unused $T_0$ gate, never occurs. The three query units are $-29,-32,55$ at clauses 64, 121 and 178. At frame 2 the literal for $s_2$ is the reset ID 4, $D$ is $-37$, $v$ is 38 and $o_2$ is $-51$. With $D$ false, 55 forces selector 59 high, hence 51 high, so the final state forbids hole 2. The gate with ID 61 still defines the terminal validity update. The cut sizes are 6 and 5. See Round 4 evidence.
-
-**C21 · proved (unverified).** Everything below through the summary concerns the **original** machine and the raw clause construction above, with the external theorem labelled separately. Require the binary AIG, signed map and DIMACS byte checks in `php_native.py` for any physical instance. All asymptotic constants below are independent of $C$.
+**C21.** Everything below through the summary concerns the **original** machine and the raw clause construction above, with the external theorem labelled separately. All asymptotic constants below are independent of $C$.
 
 #### From gates to frames
 
@@ -80,7 +70,7 @@ An OR name is a single propositional variable here. The number of nonempty disti
 $$
 L(Q)\le L(F),\qquad W(Q)\le W(F).
 $$
-In particular $Q$ is unsatisfiable. The argument also works if the report's proposed enable units are added, since they map to true.
+In particular $Q$ is unsatisfiable. The argument also works if explicit enable units are added, since they map to true.
 
 #### Width directly on the restricted clauses
 
@@ -90,9 +80,9 @@ For a proof line $A$, minimize the number $\lambda(A)$ of rows whose $P_t$, toge
 
 For each hole $h$ unique to a row $t\in S$ within $S$, minimality gives an assignment satisfying the background and all rows in $S\setminus\{t\}$ while falsifying the line. Row $t$ must be empty, or this would contradict entailment by $S$. Clear column $h$ and set its edge from $t$ high. This preserves the background and all other rows in $S$, so the line becomes true. Its interpretation must read a bit in column $h$. This works separately for at least $2|S|\ge r$ different columns. Each literal reads at most eight bits. Hence $W(Q)\ge r/8$, even allowing weakening.
 
-#### The direction of the transfer in C5
+#### Direction of the width transfer
 
-The direct argument above suffices for C21. Here is also a syntactic simulation for the report's graph PHP argument, pp. 16–17. Ordinary graph PHP uses $P_t(y)$ and within-hole exclusions only. The same minimum-rows argument applied to its own lines gives width at least $r$ for $J$, since one literal reads one column and the repair still works without row exclusions.
+The direct argument above suffices for C21. Here is also a syntactic simulation for the graph PHP argument. Ordinary graph PHP uses $P_t(y)$ and within-hole exclusions only. The same minimum-rows argument applied to its own lines gives width at least $r$ for $J$, since one literal reads one column and the repair still works without row exclusions.
 
 To simulate $Q$ in ordinary graph PHP interpret
 $$
@@ -105,54 +95,10 @@ $$
 W(J\text{-PHP})\le128W(Q).
 $$
 
-The same simulation covers the table on p. 16 **with the following explicit convention**. Keep $v_t=1$ through $K$ and use names for the actual Boolean functions of the free $z$ bits at violation, reduction and $V$ gates, instead of pinning these gates. Identify equal functions with consistent signs. Use the terminal convention above. With left degree at most $\Delta$ and right degree at most $\Delta^2$, the extra names in a row read at most $\Delta^3$ choices, all incident to its neighboring holes. They therefore read at most $\Delta^4$ edge bits after first-choice interpretation. Equal functions remain equal under interpretation. Now the update requiring $v'=1$ follows from the same local axioms, with at most $\Delta^3$ source variables. The identical blocking argument gives $W(J\text{-PHP})\le 2\Delta^4(W(Q_{\rm table})+1)$. This is a width simulation only. It need not preserve length.
+The same simulation covers the extended gate encoding **with the following explicit convention**. Keep $v_t=1$ through $K$ and use names for the actual Boolean functions of the free $z$ bits at violation, reduction and $V$ gates, instead of pinning these gates. Identify equal functions with consistent signs. Use the terminal convention above. With left degree at most $\Delta$ and right degree at most $\Delta^2$, the extra names in a row read at most $\Delta^3$ choices, all incident to its neighboring holes. They therefore read at most $\Delta^4$ edge bits after first-choice interpretation. Equal functions remain equal under interpretation. Now the update requiring $v'=1$ follows from the same local axioms, with at most $\Delta^3$ source variables. The identical blocking argument gives $W(J\text{-PHP})\le 2\Delta^4(W(Q_{\rm table})+1)$. This is a width simulation only. It need not preserve length.
 
 #### Length
 
-**From later work.** Ben-Sasson and Wigderson, [*Short Proofs are Narrow*, author PDF dated 25 April 2002, §2 and Thm. 3.5, Cor. 3.6, pp. 8–9](https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/B-SW99/final.pdf#page=8), bound general resolution width by initial width plus $O(\sqrt{n\ln L})$ for an unsatisfiable CNF with $n$ variables. Their system permits weakening.
+Ben-Sasson and Wigderson, [*Short Proofs are Narrow*, author PDF dated 25 April 2002, §2 and Thm. 3.5, Cor. 3.6, pp. 8–9](https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/B-SW99/final.pdf#page=8), bound general resolution width by initial width plus $O(\sqrt{n\ln L})$ for an unsatisfiable CNF with $n$ variables. Their system permits weakening.
 
-**C21 · proved (unverified).** For sufficiently large $K$, the width lower bound exceeds three, so $Q$ has at least one variable. Its width excess is $\Omega(K)$ even in that system and $n\le24(K-1)$. The theorem gives $L(F)\ge L(Q)\ge \exp(\Omega(K))$ for general resolution, hence also without weakening. No step counts CDCL conflicts as proof lines.
-
-
-## Verdict
-
-### C21 · Claude · Round 4 · 2026-12-20
-**Decision.** C21 is *verified* on `R4-native-v1` for $2\le K\le C$. The claim is the mathematical clause schema that `derive` reconstructs from the pinned simpleCAR `be608d0` construction. C1 and C5 are not adjudicated.
-
-**Recomputed.** The stored ANDs sum to $(5H-2)+(2H-2)+3+1+(H-1)+2(C-2)+2=8H+2C-3$. The live suffixes are $T_r$ for $2-d\le r\le H-2$. This reproduces $77$ IDs and $178$ clauses for $C=3,K=2$, cuts $6,5$, and $44,95$ for $K=C=2$. With $\binom{5s}{s}/\binom ms\le(5s/m)^s$ the matching estimate is exactly $[e^6 5^3(s/m)^2]^s$, and $e^6 5^3/1024^2\approx0.048$. The unique-neighbour bound $2N-8s\ge2s+2$ survives merging parallel edges and deleting one hole. Every gate class maps to a constant, an edge, a row prefix or a hole history. So $|\mathrm{Var}(Q)|\le3|E(J)|\le24m$ and no image clause is empty. The substitution lemma handles constant, literal and tautological pivots. The repair step yields at least $2|S|\ge r$ columns with at most eight bits per literal. BSW then gives $\exp(\Omega(K))$ since $n=O(K)$ and the width excess is $\Omega(K)$. The axiom witness falsifies only $\neg n\lor\neg\mathrm{active}$. With $L\ge\max(2,(K-1)(C-1))$ and the $O(CK+b^2 2^b)$ occupied-set proof, $\log_2L=\Theta(K+\log_2C)$ holds uniformly, including small $K$.
-
-**Boundaries.** The cases $C=2$ and $K=C$ (with $h^*=H$ and terminal $D_K=1$) pass on paper. So do the unary-binary satisfying assignment and $W=3$ for $K\le4$.
-
-**Simulations.** Both are sound width simulations in the stated direction. First-choice names read at most 64 bits, which gives $128U$. The table version gives $2\Delta^4(W+1)$ when names use essential supports. Neither preserves length. The report is not in the packet, so whether this convention matches its p. 16 table is unchecked.
-
-**Limits.** I ran no code. The byte and map audits, DRAT checks and proof replays rest on the coordinator's report and cover only the sampled cases. I did not read the BSW PDF or the elided C++, including the forward setting and `InsertIntoPreValueMapping`. The physical exports equal the schema only where they were audited. The finite checks remain *empirical*.
-
-The review is released.
-
-### C23 · Claude · Round 4 · 2026-12-20
-**Verified** for the comparison of the raw `R4-native-v1` original and capped mains on $2\le K<C$ with fixed integer $B\ge1$. It combines the signed C21 and C22 bounds unchanged. The solver prediction is outside this decision.
-
-**Match.** Here $C\ge3$, so $\min(2,C-1)=2$. Both mains have $H=C-1$, $a=C$, $q=2C+1$ and $G=10C-11$. Also $g=7H+2+2(C-2)+(C-3)=G-1$. The capped $j=2$ selector still reads $T_1$, which keeps $T_1,\dots,T_{H-2}$ live. Flipping that pin leaves the capped control counts unchanged. Hence $n,m,\ell$, the header $n+1$ and every $h_i=q-\max(0,2-K+i)$ coincide.
-
-At $C=8,K=7$ I get $641$ occurring IDs, header $642$, $1673$ clauses and $3849$ literals. At $C=24,K=10$ I get $2843$, $2844$, $7606$ and $17638$. Both match the printed headers. So $641$ counts occurring IDs, and the header adds the reserved $T_0$ ID.
-
-**Schedules.** On $C=K+1$ all raw counts are $\Theta(K^2)$. C22 gives $K\le L\le O_B(K)$ and $W\le\max(3,B)$. C21 gives $\max(3,\lfloor(K-1)/1024\rfloor/8)\le W\le K-1$ and $\log_2L=\Theta(K)$. The fixed $C=24$ schedule stops at $K=23$, which is below both thresholds. Its contrasts therefore carry no asymptotic content.
-
-**Thresholds.** With $r=5$ we get $M=212C+5K-260$. The C22 bound is then $3M+1+114+400=636C+15K-265$, which gives $4928$ at $C=8,K=7$. Subtracting it from $(K-1)(C-1)$ leaves $(K-637)C-16K+266$. This increases in $C$. It equals $282$ at $(C,K)=(654,653)$ and $-371$ at $(653,652)$. Width needs $\lfloor(K-1)/1024\rfloor\ge41$, so $K\ge41985$, which gives $W\ge6>5$.
-
-The C21 unique-neighbour count is at least $2s+2$ before deleting one hole and at least $2s+1$ after. Both meet the stated $2s$, and neither affects the count match.
-
-**Screen.** At $C=24,K=10$ the logs show zero preprocessing conflicts and decisions, positive search conflicts ($16453$ and $86$), DRAT verified and valid controls. The exclusions at $K=2$ and $K=3,4,5$ are recorded correctly. These are single-seed, same-session observations, confounded by the UP and preprocessing residuals. All lie below the thresholds and remain *empirical*.
-
-**Limits.** I executed nothing. Physical files are covered only where the coordinator's byte and map audit passed. The DRAT log excerpts are truncated. The thresholds are sufficient but not tight.
-
-Review released.
-
-### C23 · Claude · Round 4 · 2026-12-20 · Boundary addendum
-**Schedules.** The printed $W\le K-1$ misquotes C21. At $K=2$ and $K=3$ it gives $1$ and $2$, which is below the lower bound $W\ge3$. The exact statement is $\max(3,\lfloor(K-1)/1024\rfloor/8)\le W\le\max(3,K-1)$. On $C=K+1$ this still gives $W=\Theta(K)$, so no C23 claim changes.
-
-**Thresholds.** The difference $(K-637)C-16K+266$ increases in $C$ exactly when $K\ge638$. At $C=K+1$ it equals $K^2-652K-371$, which is $282$ at $K=653$ and $-371$ at $K=652$. So it is positive for all $C>K\ge653$. The values $653$ and $41985$ are sufficient thresholds for these estimates only, and no tightness is claimed. In a minimal refutation every derived line has two premises and reaches one sink, so $L\ge2(K-1)(C-1)-1$. That would lower the thresholds, but the registered ones remain the comparison.
-
-**Ledger.** No decision changes. C21, C22 and C23 stay *verified*.
-
-Review released.
+**C21.** For sufficiently large $K$, the width lower bound exceeds three, so $Q$ has at least one variable. Its width excess is $\Omega(K)$ even in that system and $n\le24(K-1)$. The theorem gives $L(F)\ge L(Q)\ge \exp(\Omega(K))$ for general resolution, hence also without weakening. No step counts CDCL conflicts as proof lines.
