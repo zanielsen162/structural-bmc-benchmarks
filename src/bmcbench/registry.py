@@ -33,7 +33,9 @@ def build(name, depth, *, control=False, capacity=None, cap=None, width=None):
         if type(b) is not int or b < 3:
             raise ValueError("Width must be an integer >= 3")
         fn = graphs.growing_graph if pair == "scalar" else graphs.encoded
-        return fn(b, grid=not left, sat_control=control)
+        model = fn(b, grid=not left, sat_control=control)
+        model.details.update(width=b)
+        return model
     if pair == "pigeonhole":
         c = depth + 1 if capacity is None else capacity
         limit = 5 if cap is None else cap
@@ -41,7 +43,11 @@ def build(name, depth, *, control=False, capacity=None, cap=None, width=None):
             raise ValueError("Require K <= C for original and K < C for capped")
         if type(limit) is not int or limit < 1:
             raise ValueError("Cap must be a positive integer")
-        return pigeonhole.build(c, left, control, limit)
+        model = pigeonhole.build(c, left, control, limit)
+        model.details.update(capacity=c)
+        if left:
+            model.details.update(cap=limit)
+        return model
     if pair == "backdoor":
         return parity.words(7, not left, control)
     if pair == "summary":

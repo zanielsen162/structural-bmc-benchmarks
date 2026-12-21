@@ -31,6 +31,8 @@ def _cuts(frames):
 
 def _write(folder, name, depth, options):
     model = build(name, depth, **options)
+    # Store effective parameters so future defaults cannot change this case.
+    options = dict(model.details, control=options.get("control", False))
     frames, _, table, n = unroll(model, depth)
     cuts = _cuts(frames)
     table["cuts"] = cuts

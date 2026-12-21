@@ -3,7 +3,7 @@ from ..core.aig import closing_model, close_check
 
 
 def growing_graph(width, *, grid, sat_control):
-    # initialize
+    # A path carries only the last vertex across a row boundary.
     names = [f"x_{j}" for j in range(width)]
     previous_names = [f"previous_{j}" for j in (range(width) if grid else [width - 1])]
     model = closing_model(names, [("first", 0), ("valid", 1),
@@ -29,8 +29,8 @@ def growing_graph(width, *, grid, sat_control):
 
 
 def encoded(b, grid, sat_control=False):
+    """Compare three-bit labels by folding the XORs across each edge."""
     p = 3
-    """Store labels as parity of p bits. Compare cross-vertex XORs before folding them."""
 
     names = [[f"x{j}_{a}" for a in range(p)] for j in range(b)]
     first_names = [f"first{a}" for a in range(p)]

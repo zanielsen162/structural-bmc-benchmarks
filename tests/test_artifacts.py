@@ -29,3 +29,12 @@ class Bundles(unittest.TestCase):
             with self.assertRaises(ValueError):
                 generate(root, "pigeonhole", 3, pair=True, capacity=3)
             self.assertFalse(root.exists())
+
+    def test_effective_schedule(self):
+        with TemporaryDirectory() as tmp:
+            for family, params in [("grid", {"width": 4}),
+                                   ("capped", {"capacity": 6, "cap": 5}),
+                                   ("original", {"capacity": 6})]:
+                folder = Path(tmp) / family
+                generate(folder, family, 5)
+                self.assertEqual(verify(folder)["options"], dict(params, control=False))

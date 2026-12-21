@@ -4,7 +4,6 @@
 class AIG:
     """Binary AND gates with AIGER literals. Constants are 0 and 1."""
 
-    # basic initialization details
     def __init__(self, inputs=(), latches=()):
         self.maximum = 0
         self.inputs = {name: self.new_lit() for name in inputs}
@@ -15,12 +14,12 @@ class AIG:
         self.bad = 0
         self.details = {}
 
-    # adding new literal requires some updates
+    # Reserve the low bit for inversion, so lit ^ 1 negates an edge.
     def new_lit(self):
         self.maximum += 1
         return 2 * self.maximum
 
-    # reusable and gate implementation
+    # Simplify constants and identical inputs, but preserve repeated gate occurrences.
     def and_(self, left, right):
         if left == 0 or right == 0 or left == (right ^ 1):
             return 0
@@ -32,7 +31,7 @@ class AIG:
         self.gates[result] = (left, right)
         return result
 
-    # quantifier
+    # Pair adjacent terms and carry an odd tail to preserve the reduction tree.
     def all(self, literals):
         layer = list(literals)
         if not layer:
@@ -45,11 +44,9 @@ class AIG:
             layer = paired + layer[len(layer) - len(layer) % 2 :]
         return layer[0]
 
-    # quantifier
     def any(self, literals):
         return self.all(lit ^ 1 for lit in literals) ^ 1
 
-    # quantifier
     def xor(self, left, right):
         return self.any((self.and_(left, right ^ 1), self.and_(left ^ 1, right)))
 
@@ -85,7 +82,6 @@ class GrowingAIG(AIG):
     def __init__(self, limit, inputs, latches):
         self.limit = limit
         steps = [f"step_{j}" for j in range(1, limit + 1)]
-        # add step latches to be built in
         super().__init__(
             inputs=[*inputs, "check_enable"],
             latches=[*((name, int(i == 0)) for i, name in enumerate(steps)),
@@ -120,7 +116,8 @@ def closing_model(inputs, state):
     model.bad = model.and_(model.inputs["check_enable"], model.latches["hit"])
     return model
 
-# complete wrapper from above by checking close on the first closing transition, basically bad property at end
+
+# The first close samples the condition. Its hit is visible one frame later.
 def close_check(model, condition):
     closed = model.latches["closed"]
     model.next[model.latches["hit"]] = model.all((
