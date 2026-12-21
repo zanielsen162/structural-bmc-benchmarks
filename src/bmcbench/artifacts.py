@@ -29,7 +29,7 @@ def _cuts(frames):
     return cuts
 
 
-def _write(folder, name, depth, options):
+def _write(folder, name, depth, options, version=2):
     model = build(name, depth, **options)
     # Store effective parameters so future defaults cannot change this case.
     options = dict(model.details, control=options.get("control", False))
@@ -40,15 +40,19 @@ def _write(folder, name, depth, options):
     with (folder / "model.cnf").open("w", encoding="ascii", newline="\n") as out:
         out.writelines(dimacs(frames, n))
     _json(folder / "frame-map.json", table)
-    stats = profile([cl for frame in frames for cl in frame])
-    stats["interface_sizes"] = list(map(len, cuts))
-    _json(folder / "profile.json", stats)
+    # Old bundles carried a precomputed profile. Keep their byte replay
+    # available, but leave the expensive pair counts to the measure command.
+    if version == 1:
+        stats = profile([cl for frame in frames for cl in frame])
+        stats["interface_sizes"] = list(map(len, cuts))
+        _json(folder / "profile.json", stats)
+    clauses = [cl for frame in frames for cl in frame]
     _json(folder / "metadata.json", {
-        "format": 1, "family": name, "pair": PAIR_OF[name], "depth": depth,
+        "format": version, "family": name, "pair": PAIR_OF[name], "depth": depth,
         "options": options, "expected": "SAT" if options.get("control") else "UNSAT",
         "inputs": len(model.inputs), "latches": len(model.latches),
-        "gates": len(model.gates), "dimacs_max_id": n, "variables": stats["n"],
-        "clauses": stats["m"], "literals": stats["literals"],
+        "gates": len(model.gates), "dimacs_max_id": n, "variables": len({abs(x) for c in clauses for x in c}),
+        "clauses": len(clauses), "literals": sum(map(len, clauses)),
         "cnf_sha256": sha256((folder / "model.cnf").read_bytes()).hexdigest(),
     })
     sums = [f"{sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in sorted(folder.iterdir())]
@@ -83,7 +87,9 @@ def verify(folder):
     spec = json.loads((folder / "metadata.json").read_bytes())
     with TemporaryDirectory() as tmp:
         ref = Path(tmp)
-        _write(ref, spec["family"], spec["depth"], spec["options"])
+        if spec["format"] not in (1, 2):
+            raise ValueError("Unsupported bundle format")
+        _write(ref, spec["family"], spec["depth"], spec["options"], spec["format"])
         for item in ref.iterdir():
             if item.read_bytes() != (folder / item.name).read_bytes():
                 raise ValueError(f"Regeneration mismatch in {item.name}")

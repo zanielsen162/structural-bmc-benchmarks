@@ -1,4 +1,4 @@
-import json
+from bmcbench.measure import measure
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -15,7 +15,7 @@ class Bundles(unittest.TestCase):
             for case in root.iterdir():
                 self.assertEqual(verify(case)["expected"],
                                  "SAT" if case.name.endswith("-sat") else "UNSAT")
-            stats = json.loads((root / "aligned/profile.json").read_bytes())
+            stats = measure(root / "aligned")["raw"]
             self.assertEqual((stats["M"], stats["R"]), (192, 8553))
             with self.assertRaises(FileExistsError):
                 generate(root, "sign", 2, pair=True)
