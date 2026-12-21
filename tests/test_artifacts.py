@@ -1,0 +1,31 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from bmcbench.artifacts import generate, verify
+
+
+class Bundles(unittest.TestCase):
+    def test_pair_and_tampering(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "pair"
+            generate(root, "sign", 2, pair=True)
+            self.assertEqual(len(list(root.iterdir())), 4)
+            for case in root.iterdir():
+                self.assertEqual(verify(case)["expected"],
+                                 "SAT" if case.name.endswith("-sat") else "UNSAT")
+            stats = json.loads((root / "aligned/profile.json").read_bytes())
+            self.assertEqual((stats["M"], stats["R"]), (192, 8553))
+            with self.assertRaises(FileExistsError):
+                generate(root, "sign", 2, pair=True)
+            (root / "aligned/model.cnf").write_bytes(b"corrupted")
+            with self.assertRaisesRegex(ValueError, "model.cnf"):
+                verify(root / "aligned")
+
+    def test_failed_pair_leaves_no_partial_output(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "pair"
+            with self.assertRaises(ValueError):
+                generate(root, "pigeonhole", 3, pair=True, capacity=3)
+            self.assertFalse(root.exists())
