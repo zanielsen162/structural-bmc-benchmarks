@@ -27,8 +27,9 @@ $$
 \mathrm{BMC}^{M,\varphi}_{\le K}=P_K\land\bigvee_{i=1}^{K} B(v_i).
 $$
 
-All initial states here satisfy $p$. For structures with a bad initial state,
-start the disjunction at zero. Totality lets a shorter counterexample extend
+All main queries have safe initial states. Some SAT controls already
+satisfy the bad predicate at reset. To include such violations, start
+the disjunction at zero. Totality lets a shorter counterexample extend
 to a path of length $K$. For a fixed machine, the formula is satisfiable
 exactly when some path violates safety by the bound.
 

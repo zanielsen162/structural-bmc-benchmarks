@@ -1,5 +1,7 @@
 # Theorems by family
 
+[Kripke structures and proof notes](README.md) · [General unrolling](encoding.md)
+
 Use the pair key with `generate-pair` or either member with `generate`. The
 left and right columns follow the [catalogue](../benchmarks/catalogue.csv).
 K ≥ 2 is the depth and T = K + 1 counts complete frames. The entries summarize
@@ -29,37 +31,37 @@ The arguments concern the stated raw export schemas. Physical files additionally
 
 | Claim | Proof or comparison |
 | --- | --- |
-| C8 | [Parity Path](families/parity-path-grid/parity-path.md) |
-| C9 | [Parity Grid](families/parity-path-grid/parity-grid.md) |
+| C8 | [Parity Path](families/parity-path-grid/parity-path-proof.md) |
+| C9 | [Parity Grid](families/parity-path-grid/parity-grid-proof.md) |
 | C10 | [Sequential optimum](families/parity-path-grid/sequential-optimum.md) |
-| C11 | [Parity Path and Grid](families/parity-path-grid/parity-grid.md) |
-| C12 | [Held Word](families/word/held.md) |
-| C13 | [Fresh Word](families/word/fresh.md) |
-| C14 | [Balanced Groups](families/groups/balanced.md) |
-| C15 | [Concentrated Groups](families/groups/concentrated.md) |
-| C16 | [Rings](families/cycles/rings.md) |
-| C17 | [Cylinder](families/cycles/cylinder.md) |
-| C18 | [Words](families/word/fresh.md) |
-| C19 | [Groups](families/groups/concentrated.md) |
-| C20 | [Cycles](families/cycles/cylinder.md) |
-| C21 | [Pigeonhole](families/pigeonhole/original.md) |
-| C22 | [Capped Pigeonhole](families/pigeonhole/capped.md) |
+| C11 | [Parity Path and Grid](families/parity-path-grid/parity-grid-proof.md) |
+| C12 | [Held Word](families/word/held-proof.md) |
+| C13 | [Fresh Word](families/word/fresh-proof.md) |
+| C14 | [Balanced Groups](families/groups/balanced-proof.md) |
+| C15 | [Concentrated Groups](families/groups/concentrated-proof.md) |
+| C16 | [Rings](families/cycles/rings-proof.md) |
+| C17 | [Cylinder](families/cycles/cylinder-proof.md) |
+| C18 | [Words](families/word/fresh-proof.md) |
+| C19 | [Groups](families/groups/concentrated-proof.md) |
+| C20 | [Cycles](families/cycles/cylinder-proof.md) |
+| C21 | [Pigeonhole](families/pigeonhole/original-proof.md) |
+| C22 | [Capped Pigeonhole](families/pigeonhole/capped-proof.md) |
 | C23 | [Pigeonhole comparison](families/pigeonhole/comparison.md) |
 | C24 | [Branchwidth](families/parity-path-grid/branchwidth.md) |
 | C25 | [Clause space](families/pigeonhole/clause-space.md) |
 | C26 | [Support](families/groups/support.md) |
-| C27 | [Shared Gates](families/sharing/shared.md) |
-| C28 | [Distributed Gates](families/sharing/distributed.md) |
-| C29 | [Aligned Gates](families/signs/aligned.md) |
-| C30 | [Opposed Gates](families/signs/opposed.md) |
-| C31 | [Sharing](families/sharing/distributed.md) |
-| C32 | [Signs](families/signs/opposed.md) |
-| C33 | [Modular Blocks](families/community/modular.md) |
-| C34 | [Expanding Blocks](families/community/expanding.md) |
-| C35 | [Community](families/community/expanding.md) |
-| C36 | [Frame Strip](families/frames/strip.md) |
-| C37 | [Frame Grid](families/frames/grid.md) |
-| C38 | Open. Within-frame incidence pathwidth separates from K = 4 onward. See [C36](families/frames/strip.md) and [C37](families/frames/grid.md). |
+| C27 | [Shared Gates](families/sharing/shared-proof.md) |
+| C28 | [Distributed Gates](families/sharing/distributed-proof.md) |
+| C29 | [Aligned Gates](families/signs/aligned-proof.md) |
+| C30 | [Opposed Gates](families/signs/opposed-proof.md) |
+| C31 | [Sharing](families/sharing/distributed-proof.md) |
+| C32 | [Signs](families/signs/opposed-proof.md) |
+| C33 | [Modular Blocks](families/community/modular-proof.md) |
+| C34 | [Expanding Blocks](families/community/expanding-proof.md) |
+| C35 | [Community](families/community/expanding-proof.md) |
+| C36 | [Frame Strip](families/frames/strip-proof.md) |
+| C37 | [Frame Grid](families/frames/grid-proof.md) |
+| C38 | Open. Within-frame incidence pathwidth separates from K = 4 onward. See [C36](families/frames/strip-proof.md) and [C37](families/frames/grid-proof.md). |
 | C39 | [Held learning](families/word/held-learning.md) |
 | C40 | [Fresh learning](families/word/fresh-learning.md) |
 | C41 | Open. Under the stated learning policy both minima separate from K = 9 onward. See [C39](families/word/held-learning.md) and [C40](families/word/fresh-learning.md). |

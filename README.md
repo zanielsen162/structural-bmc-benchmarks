@@ -4,7 +4,9 @@ Generate matched bounded model checking instances and study how a structural
 parameter changes across a pair. Each construction has a main UNSAT query and
 a SAT control. The catalogue covers all nine pairs.
 
-[Run and resume the paired experiment](experiments/README.md) · [Theorems and families](theory/theorems.md) · [Definitions](theory/definitions.md) · [Encoding](theory/encoding.md) · [Literature](theory/literature.md)
+**[Read the theory](theory/README.md)** · [From Kripke structures to BMC](theory/encoding.md)
+
+[Run and resume the paired experiment](experiments/README.md) · [Theorems and families](theory/theorems.md) · [Definitions](theory/definitions.md) · [Literature](theory/literature.md)
 
 ## First experiment
 
