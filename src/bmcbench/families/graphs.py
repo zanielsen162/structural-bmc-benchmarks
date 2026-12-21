@@ -1,31 +1,5 @@
-"""Row-wise path and grid encodings with scalar or three-bit labels."""
+"""Row-wise path and grid encodings with three-bit parity labels."""
 from ..core.aig import closing_model, close_check
-
-
-def growing_graph(width, *, grid, sat_control):
-    # A path carries only the last vertex across a row boundary.
-    names = [f"x_{j}" for j in range(width)]
-    previous_names = [f"previous_{j}" for j in (range(width) if grid else [width - 1])]
-    model = closing_model(names, [("first", 0), ("valid", 1),
-                                  *((name, 0) for name in previous_names)])
-    choices = [model.inputs[name] for name in names]
-    previous = [model.latches[name] for name in previous_names]
-    started, first, valid = (model.latches[name] for name in ("started", "first", "valid"))
-    model.next[first] = model.any((model.and_(started, first), model.and_(started ^ 1, choices[0])))
-    for latch, value in zip(previous, choices if grid else choices[-1:], strict=True):
-        model.next[latch] = value
-
-    # prefix conjunctions give a fixed-width decomposition for a path frame
-    horizontal = 1
-    for left, right in zip(choices[:-1], choices[1:], strict=True):
-        horizontal = model.and_(horizontal, model.xor(left, right) ^ 1)
-    pairs = zip(previous, choices, strict=True) if grid else [(previous[0], choices[0])]
-    bridge = model.all(model.xor(old, new) ^ 1 for old, new in pairs)
-    passes = model.and_(horizontal, model.any((started ^ 1, bridge)))
-    model.next[valid] = model.and_(valid, model.any((model.inputs["close"], passes)))
-    closing = model.xor(first, previous[-1]) ^ int(sat_control)
-    close_check(model, model.and_(valid, closing))
-    return model
 
 
 def encoded(b, grid, sat_control=False):

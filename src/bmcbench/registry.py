@@ -2,7 +2,6 @@
 from .families import graphs, parity, pigeonhole, wiring
 
 PAIRS = {
-    "scalar": ("path", "grid"),
     "structure": ("parity-path", "parity-grid"),
     "backdoor": ("held", "fresh"),
     "summary": ("balanced", "concentrated"),
@@ -24,16 +23,15 @@ def build(name, depth, *, control=False, capacity=None, cap=None, width=None):
         raise ValueError("Unknown family or invalid polarity")
     pair = PAIR_OF[name]
     left = PAIRS[pair][0] == name
-    if width is not None and pair not in ("scalar", "structure"):
-        raise ValueError("Width applies only to scalar and parity graphs")
+    if width is not None and pair != "structure":
+        raise ValueError("Width applies only to parity graphs")
     if pair != "pigeonhole" and (capacity is not None or cap is not None):
         raise ValueError("Capacity and cap apply only to pigeonhole")
-    if pair in ("scalar", "structure"):
+    if pair == "structure":
         b = max(3, depth - 1) if width is None else width
         if type(b) is not int or b < 3:
             raise ValueError("Width must be an integer >= 3")
-        fn = graphs.growing_graph if pair == "scalar" else graphs.encoded
-        model = fn(b, grid=not left, sat_control=control)
+        model = graphs.encoded(b, grid=not left, sat_control=control)
         model.details.update(width=b)
         return model
     if pair == "pigeonhole":

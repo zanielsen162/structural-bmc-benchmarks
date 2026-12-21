@@ -20,13 +20,10 @@ def prediction(spec):
     if name in ("balanced", "concentrated"):
         return exact("sequential_clauses", "C19",
                      128*k if name == "balanced" else 2**(k+6)+64*(k-1))
-    if name in ("path", "parity-path"):
-        return interval("primal_tw", "C6" if name == "path" else "C8",
-                        hi=7 if name == "path" else 13)
-    if name in ("grid", "parity-grid"):
+    if name == "parity-path":
+        return interval("primal_tw", "C8", hi=13)
+    if name == "parity-grid":
         b = options["width"]
-        if name == "grid":
-            return interval("primal_tw", "C7", lo=min(k+1, b))
         return interval("primal_tw", "C24", lo=3*min(k,b)-1)
     if name == "rings":
         return interval("resolution_width", "C20", hi=5)

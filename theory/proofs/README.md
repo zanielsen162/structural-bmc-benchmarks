@@ -1,13 +1,11 @@
 # Proof archive
 
-Extracted from the BMC Instance Library family and round notes through 2026-12-21. This is a historical record of mathematical submissions and model-assisted reviews. Read the decisions and all addenda at the end of each file first. They supersede earlier wording and pending labels. C6–C37 have project review decisions. C38, C41 and C44 are open comparisons. C39–40, C42–43 and C45–46 are unreviewed submissions. The original course claims C1–C5 are separate from this series.
+Extracted from the BMC Instance Library family and round notes through 2026-12-21. This is a historical record of mathematical submissions and model-assisted reviews. Read the decisions and all addenda at the end of each file first. They supersede earlier wording and pending labels. C8–C37 have project review decisions. C38, C41 and C44 are open comparisons. C39–40, C42–43 and C45 are unreviewed submissions. The original course claims C1–C5 are separate from this series.
 
 The arguments concern the stated raw export schemas. Physical files additionally require the audits specified in each decision. Historical script names and empirical checks refer to the original research archive. This repository provides the [portable unroller](../../src/bmcbench/core/unroll.py) and [family registry](../../src/bmcbench/registry.py). The original audit scripts and review transcripts are not bundled.
 
 | Claim | Proof or comparison |
 | --- | --- |
-| C6 | [Path](C6.md) |
-| C7 | [Grid](C7.md) |
 | C8 | [Parity Path](C8.md) |
 | C9 | [Parity Grid](C9.md) |
 | C10 | [Sequential optimum](C10.md) |
@@ -46,4 +44,3 @@ The arguments concern the stated raw export schemas. Physical files additionally
 | C43 | [Fresh control](C43.md) |
 | C44 | Open. Fresh adds 4(K−1) to the weak UP minimum and 50 fixed gate outputs. See [C42](C42.md) and [C43](C43.md). |
 | C45 | [Parity path refinement](C45.md) |
-| C46 | [Scalar path refinement](C46.md) |

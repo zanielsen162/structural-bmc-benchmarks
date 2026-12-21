@@ -7,6 +7,8 @@ from experiments.report import summarize
 class Planning(unittest.TestCase):
     def test_archive_keys(self):
         selection = list(cases())
+        from bmcbench.registry import PAIRS
+        self.assertEqual(set(PAIRS), {c.pair for c in selection})
         self.assertEqual(len({c.key for c in selection}), 224)
         self.assertEqual(len(list(jobs(selection, 5))), 672)
 

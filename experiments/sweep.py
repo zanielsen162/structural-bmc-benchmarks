@@ -137,8 +137,6 @@ def main():
     args = parser.parse_args()
     if args.depths and (not args.pair or min(args.depths)<2 or len(set(args.depths))!=len(args.depths)):
         parser.error("custom depths require one pair and distinct integers >= 2")
-    if args.pair == "scalar" and not args.depths:
-        parser.error("scalar is outside the catalogue, specify depths")
     if not 1 <= args.seeds <= 2000000000 or args.timeout < 1:
         parser.error("invalid seed count or timeout")
     selection = list(cases(args.pair, args.depths))

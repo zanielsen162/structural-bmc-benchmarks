@@ -32,7 +32,7 @@ class Bundles(unittest.TestCase):
 
     def test_effective_schedule(self):
         with TemporaryDirectory() as tmp:
-            for family, params in [("grid", {"width": 4}),
+            for family, params in [("parity-grid", {"width": 4}),
                                    ("capped", {"capacity": 6, "cap": 5}),
                                    ("original", {"capacity": 6})]:
                 folder = Path(tmp) / family

@@ -2,8 +2,7 @@
 
 Generate matched bounded model checking instances and study how a structural
 parameter changes across a pair. Each construction has a main UNSAT query and
-a SAT control. The retained catalogue covers nine pairs. Scalar Path and Grid
-are included as historical baselines.
+a SAT control. The catalogue covers all nine pairs.
 
 [Run and resume the paired experiment](experiments/README.md) · [Proof archive and review status](theory/proofs/README.md)
 

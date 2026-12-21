@@ -19,10 +19,9 @@ review. The repository does not contain a formal proof checker for these bounds.
 | community | modular / expanding | Maximum weighted variable interaction graph modularity > 1 − 11/(64T) versus ≤ 1 − 4/(15T) | C33–C35 |
 | chunk | frame-strip / frame-grid | Maximum incidence pathwidth within one frame in [6,12] versus [4K−2,4K+4] | C36, C37 individually. C38 comparison pending. |
 
-## Which graph?
+## Parity Path and Parity Grid
 
-The historical `scalar` pair uses `path` and `grid`. Each vertex has one
-bit. In the parity pair, its label is the XOR of three bits. Equal labels
+Each vertex label is the XOR of three bits. Equal labels
 allow different bit triples, for example 000 and 110. A path carries the
 last vertex into the next row. A grid carries the entire row. Both use
 b = max(3,K−1) by default and accept `--width` of at least 3.
@@ -30,8 +29,7 @@ b = max(3,K−1) by default and accept `--width` of at least 3.
 For Parity Path the reviewed pathwidth upper bounds are 18 on the primal
 graph and 19 on the incidence graph. For Parity Grid both lower bounds
 are 3 min(K,b) − 1. The respective branchwidth estimates are ≤ 14 and
-≥ 2 min(K,b). Later proposed improvements C45–C46 remain outside this
-reviewed table. The chunk pair measures a single frame at a time.
+≥ 2 min(K,b). The proposed tighter bounds in C45 await review. The chunk pair measures a single frame at a time.
 
 ## Other schedules
 
