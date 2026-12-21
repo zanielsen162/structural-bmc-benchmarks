@@ -1,4 +1,10 @@
-# C8 · Parity Path
+# C8 · Parity Path · Structural proof
+
+[Kripke structure and BMC translation](parity-path-kripke.md) · [Pair comparison](README.md)
+
+**Result for the raw main query.** Treewidth is at most 13. Primal and incidence pathwidth are at most 18 and 19 respectively. Each temporal cut shares 10 IDs.
+
+## Proof and review record
 
 **Historical submission. Read the final review and corrections below.**
 

@@ -1,4 +1,10 @@
-# C16 · Rings
+# C16 · Rings · Structural proof
+
+[Kripke structure and BMC translation](rings-kripke.md) · [Pair comparison](README.md)
+
+**Result for the raw main query.** The raw main query admits a resolution refutation of width at most 5.
+
+## Proof and review record
 
 **Historical submission. Read the final review and corrections below.**
 

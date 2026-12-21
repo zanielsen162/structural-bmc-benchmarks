@@ -1,4 +1,10 @@
-# C36 · Frame Strip
+# C36 · Frame Strip · Structural proof
+
+[Kripke structure and BMC translation](strip-kripke.md) · [Pair comparison](README.md)
+
+**Result for the raw main query.** The maximum incidence pathwidth of a single frame is between 6 and 12.
+
+## Proof and review record
 
 **Historical submission. Read the final review and corrections below.**
 

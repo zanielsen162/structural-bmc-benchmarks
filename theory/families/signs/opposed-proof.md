@@ -1,4 +1,10 @@
-# C30 · Opposed Gates
+# C30 · Opposed Gates · Structural proof
+
+[Kripke structure and BMC translation](opposed-kripke.md) · [Pair comparison](README.md)
+
+**Result for the raw main query.** The minimum strong Horn backdoor has size $(128K+45)(K+1)+1$. The input merge count is zero.
+
+## Proof and review record
 
 **Historical submission. Read the final review and corrections below.**
 

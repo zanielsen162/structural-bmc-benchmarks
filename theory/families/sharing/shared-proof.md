@@ -1,4 +1,10 @@
-# C27 · Shared Gates
+# C27 · Shared Gates · Structural proof
+
+[Kripke structure and BMC translation](shared-kripke.md) · [Pair comparison](README.md)
+
+**Result for the raw main query.** The minimum strong 2-CNF backdoor has size at most $(22K+23)(K+1)+1$. Maximum occurrence degree is $64K$.
+
+## Proof and review record
 
 **Historical submission. Read the final review and corrections below.**
 

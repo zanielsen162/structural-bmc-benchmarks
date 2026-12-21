@@ -1,4 +1,10 @@
-# C29 · Aligned Gates
+# C29 · Aligned Gates · Structural proof
+
+[Kripke structure and BMC translation](aligned-kripke.md) · [Pair comparison](README.md)
+
+**Result for the raw main query.** The minimum strong Horn backdoor has size $(96K+45)(K+1)+1$. The input merge count is $32K(K+1)$.
+
+## Proof and review record
 
 **Historical submission. Read the final review and corrections below.**
 

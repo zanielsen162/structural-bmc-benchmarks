@@ -1,4 +1,10 @@
-# C14 · Balanced Groups
+# C14 · Balanced Groups · Structural proof
+
+[Kripke structure and BMC translation](balanced-kripke.md) · [Pair comparison](README.md)
+
+**Result for the raw main query.** The minimum maximum summary size for the complete-frame partition is $128K$ clauses.
+
+## Proof and review record
 
 **Historical submission. Read the final review and corrections below.**
 

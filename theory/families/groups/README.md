@@ -1,5 +1,12 @@
 # Balanced and Concentrated Groups
 
+[General unrolling](../../encoding.md)
+
+| Family | Construction | Structural properties |
+| --- | --- | --- |
+| Balanced Groups | [Kripke structure and BMC translation](balanced-kripke.md) | [Proof](balanced-proof.md) |
+| Concentrated Groups | [Kripke structure and BMC translation](concentrated-kripke.md) | [Proof](concentrated-proof.md) |
+
 How many clauses express one step of memory? Both machines store $8K$ input bits and a validity flag. Validity requires even parity in every group of every word so far. A valid prefix cannot end in a word with an odd group. The control asks for an even word, witnessed by all zeros.
 
 **Balanced Groups** uses $K$ groups of eight. Each group contributes 128 clauses.
@@ -14,8 +21,8 @@ The [worked example](worked-example.md) proves the odd-assignment count. C19 app
 
 ## Proofs and review status
 
-- [C14 · Balanced Groups](balanced.md)
-- [C15 · Concentrated Groups](concentrated.md)
+- [C14 · Balanced Groups](balanced-proof.md)
+- [C15 · Concentrated Groups](concentrated-proof.md)
 - [C26 · Support](support.md)
 
 ## Generate both sides and their SAT controls

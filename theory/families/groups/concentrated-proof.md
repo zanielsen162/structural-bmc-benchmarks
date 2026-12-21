@@ -1,4 +1,10 @@
-# C15 · Concentrated Groups
+# C15 · Concentrated Groups · Structural proof
+
+[Kripke structure and BMC translation](concentrated-kripke.md) · [Pair comparison](README.md)
+
+**Result for the raw main query.** The minimum maximum summary size for the complete-frame partition is $2^{K+6}+64(K-1)$ clauses.
+
+## Proof and review record
 
 **Historical submission. Read the final review and corrections below.**
 

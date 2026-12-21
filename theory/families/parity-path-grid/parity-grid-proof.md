@@ -1,4 +1,10 @@
-# C9 · Parity Grid
+# C9 · Parity Grid · Structural proof
+
+[Kripke structure and BMC translation](parity-grid-kripke.md) · [Pair comparison](README.md)
+
+**Result for the raw main query.** Both treewidths are at least $\min(K+1,b)$. Each cut shares $3b+7$ IDs. The [three-coordinate argument](branchwidth.md) strengthens the lower bound to $3\min(K,b)-1$.
+
+## Proof and review record
 
 **Historical submission. Read the final review and corrections below.**
 

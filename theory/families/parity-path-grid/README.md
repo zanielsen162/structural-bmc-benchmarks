@@ -1,5 +1,12 @@
 # Parity Path and Parity Grid
 
+[General unrolling](../../encoding.md)
+
+| Family | Construction | Structural properties |
+| --- | --- | --- |
+| Parity Path | [Kripke structure and BMC translation](parity-path-kripke.md) | [Proof](parity-path-proof.md) |
+| Parity Grid | [Kripke structure and BMC translation](parity-grid-kripke.md) | [Proof](parity-grid-proof.md) |
+
 How much of one row must survive to check the next? Each vertex carries three bits. Its label is their XOR, so 000 and 110 agree. The default row width is $b=\max(3,K-1)$, adjustable with `--width` for $b\ge3$.
 
 **Parity Path** carries the previous row's last vertex and compares it with the new first vertex. A second, rotated horizontal comparison preserves parity and matches Grid's gate count.
@@ -19,8 +26,8 @@ At $K=8$, Grid has 28 shared IDs and pathwidth at least 20. Both sides still hav
 
 ## Proofs and review status
 
-- [C8 · Parity Path](parity-path.md)
-- [C9 · Parity Grid](parity-grid.md)
+- [C8 · Parity Path](parity-path-proof.md)
+- [C9 · Parity Grid](parity-grid-proof.md)
 - [C10 · Sequential optimum](sequential-optimum.md)
 - [C24 · Branchwidth](branchwidth.md)
 - [C45 · Parity path refinement](path-refinement.md) · unreviewed

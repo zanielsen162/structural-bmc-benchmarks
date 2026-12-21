@@ -46,4 +46,4 @@ At $B=5$ and $K\ge6$, C22 gives $L_{\rm cap}\le636C+15K-265$. C21 gives $L_{\rm 
 
 See C21 for the paired decision and boundary addendum.
 
-[Paired decision and boundary addendum](original.md)
+[Paired decision and boundary addendum](original-proof.md)

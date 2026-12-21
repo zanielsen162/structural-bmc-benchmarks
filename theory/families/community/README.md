@@ -1,5 +1,12 @@
 # Modular and Expanding Blocks
 
+[General unrolling](../../encoding.md)
+
+| Family | Construction | Structural properties |
+| --- | --- | --- |
+| Modular Blocks | [Kripke structure and BMC translation](modular-kripke.md) | [Proof](modular-proof.md) |
+| Expanding Blocks | [Kripke structure and BMC translation](expanding-kripke.md) | [Proof](expanding-proof.md) |
+
 How much community structure survives when products cross between hub groups? In each frame eight rows each contain eight groups of $2K$ terms. A term combines a row hub, a private input and a second hub. The resulting reduction supplies the [common parity machine](../../encoding.md#shared-parity-machine).
 
 **Modular Blocks** connects each row $i$ only to second hub $v_i$. This gives a natural partition into row communities and the remaining logic in each frame.
@@ -14,8 +21,8 @@ The measurement tool groups IDs by their first frame. Its score is for one parti
 
 ## Proofs and review status
 
-- [C33 · Modular Blocks](modular.md)
-- [C34 · Expanding Blocks](expanding.md)
+- [C33 · Modular Blocks](modular-proof.md)
+- [C34 · Expanding Blocks](expanding-proof.md)
 
 ## Generate both sides and their SAT controls
 

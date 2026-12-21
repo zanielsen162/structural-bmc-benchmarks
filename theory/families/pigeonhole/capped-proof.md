@@ -1,4 +1,10 @@
-# C22 · Capped Pigeonhole
+# C22 · Capped Pigeonhole · Structural proof
+
+[Kripke structure and BMC translation](capped-kripke.md) · [Pair comparison](README.md)
+
+**Result for the raw main query.** For a fixed cap and $C=K+1$, resolution length is linear and width is bounded. See also the [clause-space proof](clause-space.md).
+
+## Proof and review record
 
 **Historical submission. Read the final review and corrections below.**
 

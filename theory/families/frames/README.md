@@ -1,5 +1,12 @@
 # Frame Strip and Frame Grid
 
+[General unrolling](../../encoding.md)
+
+| Family | Construction | Structural properties |
+| --- | --- | --- |
+| Frame Strip | [Kripke structure and BMC translation](strip-kripke.md) | [Proof](strip-proof.md) |
+| Frame Grid | [Kripke structure and BMC translation](grid-kripke.md) | [Proof](grid-proof.md) |
+
 How wide is the hardest individual frame? Both machines use $4K^2$ vertices on a torus. They scan columns, conjoin one negated product for each downward and rightward edge, then feed the result into the [common parity machine](../../encoding.md#shared-parity-machine).
 
 **Frame Strip** arranges the vertices in $4\times K^2$. A column scan only needs a bounded frontier.
@@ -14,8 +21,8 @@ These widths concern a single frame at a time. For the whole unrolling see [Pari
 
 ## Proofs and review status
 
-- [C36 · Frame Strip](strip.md)
-- [C37 · Frame Grid](grid.md)
+- [C36 · Frame Strip](strip-proof.md)
+- [C37 · Frame Grid](grid-proof.md)
 
 ## Generate both sides and their SAT controls
 

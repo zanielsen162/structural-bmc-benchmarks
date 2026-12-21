@@ -1,5 +1,12 @@
 # Held Word and Fresh Word
 
+[General unrolling](../../encoding.md)
+
+| Family | Construction | Structural properties |
+| --- | --- | --- |
+| Held Word | [Kripke structure and BMC translation](held-kripke.md) | [Proof](held-proof.md) |
+| Fresh Word | [Kripke structure and BMC translation](fresh-kripke.md) | [Proof](fresh-proof.md) |
+
 Does holding a word change the number of decisions needed to expose a contradiction? Both machines start with a zero seven-bit register. Each compares two XOR folds of the same selected word, one in index order and one with even positions first. These folds always agree. The main alarm latches disagreement. The control latches agreement.
 
 **Held Word** loads the first input and keeps it. Branching on its seven bits suffices at every depth.
@@ -14,8 +21,8 @@ The learning submissions C39–C40 and SAT-control submissions C42–C43 await r
 
 ## Proofs and review status
 
-- [C12 · Held Word](held.md)
-- [C13 · Fresh Word](fresh.md)
+- [C12 · Held Word](held-proof.md)
+- [C13 · Fresh Word](fresh-proof.md)
 - [C39 · Held learning](held-learning.md) · unreviewed
 - [C40 · Fresh learning](fresh-learning.md) · unreviewed
 - [C42 · Held control](held-control.md) · unreviewed

@@ -1,5 +1,12 @@
 # Shared and Distributed Gates
 
+[General unrolling](../../encoding.md)
+
+| Family | Construction | Structural properties |
+| --- | --- | --- |
+| Shared Gates | [Kripke structure and BMC translation](shared-kripke.md) | [Proof](shared-proof.md) |
+| Distributed Gates | [Kripke structure and BMC translation](distributed-kripke.md) | [Proof](distributed-proof.md) |
+
 Can reusing one input change the cost of reducing the formula to 2-CNF? Take $n=32K$. Each side reduces $n$ negated products to one data bit in the [common parity machine](../../encoding.md#shared-parity-machine).
 
 **Shared Gates** uses $\neg(y_0\land y_{i+1})$ at every position $0\le i<n$. One hub appears in every product.
@@ -12,8 +19,8 @@ Maximum occurrence degree is $64K$ versus 11. With $T=K+1$, the minimum strong 2
 
 ## Proofs and review status
 
-- [C27 · Shared Gates](shared.md)
-- [C28 · Distributed Gates](distributed.md)
+- [C27 · Shared Gates](shared-proof.md)
+- [C28 · Distributed Gates](distributed-proof.md)
 
 ## Generate both sides and their SAT controls
 

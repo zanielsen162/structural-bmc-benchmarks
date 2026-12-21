@@ -1,4 +1,10 @@
-# C37 · Frame Grid
+# C37 · Frame Grid · Structural proof
+
+[Kripke structure and BMC translation](grid-kripke.md) · [Pair comparison](README.md)
+
+**Result for the raw main query.** The maximum incidence pathwidth of a single frame is between $4K-2$ and $4K+4$.
+
+## Proof and review record
 
 **Historical submission. Read the final review and corrections below.**
 

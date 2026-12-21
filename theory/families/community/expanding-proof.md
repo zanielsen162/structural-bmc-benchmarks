@@ -1,4 +1,10 @@
-# C34 · Expanding Blocks
+# C34 · Expanding Blocks · Structural proof
+
+[Kripke structure and BMC translation](expanding-kripke.md) · [Pair comparison](README.md)
+
+**Result for the raw main query.** Maximum weighted modularity satisfies $Q^*\le 1-4/(15(K+1))$.
+
+## Proof and review record
 
 **Historical submission. Read the final review and corrections below.**
 

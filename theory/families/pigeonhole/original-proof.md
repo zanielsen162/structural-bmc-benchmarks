@@ -1,4 +1,10 @@
-# C21 · Pigeonhole
+# C21 · Pigeonhole · Structural proof
+
+[Kripke structure and BMC translation](original-kripke.md) · [Pair comparison](README.md)
+
+**Result for the raw main query.** On $C=K+1$, resolution length is exponential and width is linear in $K$. See also the [clause-space proof](clause-space.md).
+
+## Proof and review record
 
 **Historical submission. Read the final review and corrections below.**
 

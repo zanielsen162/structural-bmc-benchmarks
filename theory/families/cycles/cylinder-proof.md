@@ -1,4 +1,10 @@
-# C17 · Cylinder
+# C17 · Cylinder · Structural proof
+
+[Kripke structure and BMC translation](cylinder-kripke.md) · [Pair comparison](README.md)
+
+**Result for the raw main query.** The minimum resolution width is between $\lceil K/2\rceil$ and $3b$.
+
+## Proof and review record
 
 **Historical submission. Read the final review and corrections below.**
 

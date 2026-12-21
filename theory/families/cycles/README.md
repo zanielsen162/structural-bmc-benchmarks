@@ -1,5 +1,12 @@
 # Rings and Cylinder
 
+[General unrolling](../../encoding.md)
+
+| Family | Construction | Structural properties |
+| --- | --- | --- |
+| Rings | [Kripke structure and BMC translation](rings-kripke.md) | [Proof](rings-proof.md) |
+| Cylinder | [Kripke structure and BMC translation](cylinder-kripke.md) | [Proof](cylinder-proof.md) |
+
 Can changing horizontal connectivity make a local parity contradiction global? Each row has $b=3\max(2,\lceil K/2\rceil)$ vertices. Every vertex checks even parity of its left, incoming, right and outgoing edges. Summing over a cycle cancels each horizontal bit twice. Even incoming parity therefore implies even outgoing parity.
 
 **Rings** closes a separate cycle every three vertices. Only the first triangle is needed to rule out the target.
@@ -14,8 +21,8 @@ See C20 in the Cylinder review and [C26b on backward support](../groups/support.
 
 ## Proofs and review status
 
-- [C16 · Rings](rings.md)
-- [C17 · Cylinder](cylinder.md)
+- [C16 · Rings](rings-proof.md)
+- [C17 · Cylinder](cylinder-proof.md)
 
 ## Generate both sides and their SAT controls
 

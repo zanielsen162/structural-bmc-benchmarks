@@ -1,4 +1,10 @@
-# C33 · Modular Blocks
+# C33 · Modular Blocks · Structural proof
+
+[Kripke structure and BMC translation](modular-kripke.md) · [Pair comparison](README.md)
+
+**Result for the raw main query.** Maximum weighted modularity satisfies $Q^*>1-11/(64(K+1))$.
+
+## Proof and review record
 
 **Historical submission. Read the final review and corrections below.**
 

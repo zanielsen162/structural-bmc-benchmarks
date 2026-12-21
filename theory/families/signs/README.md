@@ -1,5 +1,12 @@
 # Aligned and Opposed Gates
 
+[General unrolling](../../encoding.md)
+
+| Family | Construction | Structural properties |
+| --- | --- | --- |
+| Aligned Gates | [Kripke structure and BMC translation](aligned-kripke.md) | [Proof](aligned-proof.md) |
+| Opposed Gates | [Kripke structure and BMC translation](opposed-kripke.md) | [Proof](opposed-proof.md) |
+
 Can the sign of one wire per gadget change Horn distance? Both machines feed $32K$ gadgets to the [common parity machine](../../encoding.md#shared-parity-machine). Each gadget forms $g=u\land v$ and a second product $h$. Complementary selector literals choose between their contributions.
 
 **Aligned Gates** uses $h=u\land\neg v$, retaining the sign of $u$.
@@ -12,8 +19,8 @@ With $T=K+1$, the exact strong Horn minima are $(96K+45)T+1$ and $(128K+45)T+1$.
 
 ## Proofs and review status
 
-- [C29 · Aligned Gates](aligned.md)
-- [C30 · Opposed Gates](opposed.md)
+- [C29 · Aligned Gates](aligned-proof.md)
+- [C30 · Opposed Gates](opposed-proof.md)
 
 ## Generate both sides and their SAT controls
 

@@ -1,4 +1,10 @@
-# C12 · Held Word
+# C12 · Held Word · Structural proof
+
+[Kripke structure and BMC translation](held-kripke.md) · [Pair comparison](README.md)
+
+**Result for the raw main query.** The minimum strong UP backdoor has size 7.
+
+## Proof and review record
 
 **Historical submission. Read the final review and corrections below.**
 
