@@ -46,3 +46,5 @@ Strong Horn and 2-CNF backdoors count all variable IDs under restriction
 alone. Held/Fresh and Aligned/Opposed preserve unsigned supports clause by
 clause. A match on one statistic does not establish a causal effect on
 solver time. The archived counts describe particular runs.
+
+[Proof archive, review decisions and later refinements](proofs/README.md)
