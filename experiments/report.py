@@ -54,6 +54,7 @@ def report(root):
         raw = m.get("raw", {})
         rows.append(dict(pair=case.pair, K=case.k, C=case.capacity, claims=case.claims,
                          family=case.name, side=case.side, control=case.control, seed=seed,
+                         theoretical=json.dumps(m["theoretical"], sort_keys=True) if m.get("theoretical") else None,
                          status=r.get("status", "pending"), reasons=" | ".join(r.get("reasons", [])),
                          result=r.get("result"), pre=r.get("pre"), conflicts=r.get("conflicts"),
                          decisions=r.get("decisions"), search_s=search.get("wall_s"),

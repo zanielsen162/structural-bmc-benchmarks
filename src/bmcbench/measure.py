@@ -6,6 +6,7 @@ from math import comb
 from pathlib import Path
 
 from .artifacts import verify
+from .predictions import prediction
 
 
 def widths(rows):
@@ -72,7 +73,7 @@ def measure(folder):
         scan = frame[:start] + [frame[j+i] for _, j in gates for i in range(3)] + frame[-3:]
         ordered.extend(scan)
         frames.append(widths(scan))
-    return dict(case=spec, raw=raw, native_order=widths(rows), gate_order=widths(ordered),
+    return dict(case=spec, theoretical=prediction(spec), raw=raw, native_order=widths(rows), gate_order=widths(ordered),
                 frame_gate_order=frames,
                 max_frame_incidence_pw_upper=max(f["incidence_pw_upper"] for f in frames),
                 first_frame_partition_Q=modularity(rows, groups))
