@@ -20,6 +20,15 @@ def main():
         cmd.add_argument("--cap", type=int, help="capped selector limit")
         if not pair:
             cmd.add_argument("--control", action="store_true", help="emit SAT polarity")
+    group = commands.add_parser("generate-batch", help="generate one or all pairs at multiple depths")
+    group.add_argument("--pair", choices=PAIRS)
+    plan = group.add_mutually_exclusive_group(required=True)
+    plan.add_argument("--depths", type=int, nargs="+")
+    plan.add_argument("--catalogue", type=Path)
+    group.add_argument("--out", type=Path, required=True)
+    metrics = commands.add_parser("measure", help="measure exported bundles recursively")
+    metrics.add_argument("root", type=Path)
+    metrics.add_argument("--out", type=Path, required=True)
     check = commands.add_parser("verify", help="regenerate and byte-check one case")
     check.add_argument("case", type=Path)
     args = parser.parse_args()
@@ -27,6 +36,13 @@ def main():
         if args.command == "list":
             for pair, names in PAIRS.items():
                 print(f"{pair:14} {names[0]:18} {names[1]}")
+        elif args.command == "generate-batch":
+            from .batch import batch
+            batch(args.out, args.pair, args.depths, args.catalogue)
+        elif args.command == "measure":
+            from .batch import report
+            count = report(args.root, args.out)
+            print(f"Measured {count} cases in {args.out}")
         elif args.command == "verify":
             print("Reproduced", verify(args.case)["cnf_sha256"])
         else:
